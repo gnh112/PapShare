@@ -1,0 +1,284 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<Project xmlns="http://schemas.microsoft.com/project">
+    <SaveVersion>14</SaveVersion>
+    <Name>PapperShare 项目计划</Name>
+    <Title>PapperShare 壁纸分享与发现平台项目计划</Title>
+    <Subject>《软件工程》课程项目 G03</Subject>
+    <Author>G03 项目组</Author>
+    <CreationDate>2026-11-15T00:00:00</CreationDate>
+    <LastSaved>2026-11-15T00:00:00</LastSaved>
+    <ScheduleFromStart>1</ScheduleFromStart>
+    <StartDate>2026-10-05T08:00:00</StartDate>
+    <FinishDate>2027-01-10T17:00:00</FinishDate>
+    <FYStartDate>1</FYStartDate>
+    <CriticalSlackLimit>0</CriticalSlackLimit>
+    <CurrencyDigits>2</CurrencyDigits>
+    <CurrencySymbol>¥</CurrencySymbol>
+    <CurrencyCode>CNY</CurrencyCode>
+    <CalendarUID>1</CalendarUID>
+    <DefaultStartTime>08:00:00</DefaultStartTime>
+    <DefaultFinishTime>17:00:00</DefaultFinishTime>
+    <MinutesPerDay>480</MinutesPerDay>
+    <MinutesPerWeek>2400</MinutesPerWeek>
+    <DaysPerMonth>20</DaysPerMonth>
+    <DefaultTaskType>0</DefaultTaskType>
+    <DefaultFixedCostAccrual>3</DefaultFixedCostAccrual>
+    <DefaultStandardRate>0</DefaultStandardRate>
+    <DefaultOvertimeRate>0</DefaultOvertimeRate>
+    <DurationFormat>7</DurationFormat>
+    <WorkFormat>2</WorkFormat>
+    <EditableActualCosts>0</EditableActualCosts>
+    <HonorConstraints>0</HonorConstraints>
+    <InsertedProjectsLikeReadOnly>0</InsertedProjectsLikeReadOnly>
+    <CalculationMode>1</CalculationMode>
+    <MoveCompletedEndsBack>0</MoveCompletedEndsBack>
+    <MoveRemainingStartsBack>0</MoveRemainingStartsBack>
+    <MoveRemainingStartsForward>0</MoveRemainingStartsForward>
+    <MoveCompletedEndsForward>0</MoveCompletedEndsForward>
+    <BaselineForEarnedValue>0</BaselineForEarnedValue>
+    <AutoAddNewResourcesAndTasks>1</AutoAddNewResourcesAndTasks>
+    <CurrentDate>2026-11-15T00:00:00</CurrentDate>
+    <MicrosoftProjectServerURL>1</MicrosoftProjectServerURL>
+    <Autolink>1</Autolink>
+    <NewTasksEffortDriven>0</NewTasksEffortDriven>
+    <NewTasksEstimated>1</NewTasksEstimated>
+    <Calendars>
+        <Calendar>
+            <UID>1</UID>
+            <Name>标准</Name>
+            <IsBaseCalendar>1</IsBaseCalendar>
+            <BaseCalendarUID>-1</BaseCalendarUID>
+            <WeekDays>
+                <WeekDay><DayType>1</DayType><DayWorking>1</DayWorking><WorkingTimes><WorkingTime><FromTime>08:00:00</FromTime><ToTime>12:00:00</ToTime></WorkingTime><WorkingTime><FromTime>13:00:00</FromTime><ToTime>17:00:00</ToTime></WorkingTime></WorkingTimes></WeekDay>
+                <WeekDay><DayType>2</DayType><DayWorking>1</DayWorking><WorkingTimes><WorkingTime><FromTime>08:00:00</FromTime><ToTime>12:00:00</ToTime></WorkingTime><WorkingTime><FromTime>13:00:00</FromTime><ToTime>17:00:00</ToTime></WorkingTime></WorkingTimes></WeekDay>
+                <WeekDay><DayType>3</DayType><DayWorking>1</DayWorking><WorkingTimes><WorkingTime><FromTime>08:00:00</FromTime><ToTime>12:00:00</ToTime></WorkingTime><WorkingTime><FromTime>13:00:00</FromTime><ToTime>17:00:00</ToTime></WorkingTime></WorkingTimes></WeekDay>
+                <WeekDay><DayType>4</DayType><DayWorking>1</DayWorking><WorkingTimes><WorkingTime><FromTime>08:00:00</FromTime><ToTime>12:00:00</ToTime></WorkingTime><WorkingTime><FromTime>13:00:00</FromTime><ToTime>17:00:00</ToTime></WorkingTime></WorkingTimes></WeekDay>
+                <WeekDay><DayType>5</DayType><DayWorking>1</DayWorking><WorkingTimes><WorkingTime><FromTime>08:00:00</FromTime><ToTime>12:00:00</ToTime></WorkingTime><WorkingTime><FromTime>13:00:00</FromTime><ToTime>17:00:00</ToTime></WorkingTime></WorkingTimes></WeekDay>
+                <WeekDay><DayType>6</DayType><DayWorking>1</DayWorking><WorkingTimes><WorkingTime><FromTime>08:00:00</FromTime><ToTime>12:00:00</ToTime></WorkingTime><WorkingTime><FromTime>13:00:00</FromTime><ToTime>17:00:00</ToTime></WorkingTime></WorkingTimes></WeekDay>
+                <WeekDay><DayType>7</DayType><DayWorking>0</DayWorking></WeekDay>
+            </WeekDays>
+        </Calendar>
+    </Calendars>
+
+    <Tasks>
+        <Task>
+            <UID>0</UID><ID>0</ID><Name>PapperShare 项目总体进度甘特图（截至 2026-11-15）</Name><Type>1</Type><IsNull>0</IsNull>
+            <CreateDate>2026-11-15T00:00:00</CreateDate><WBS>0</WBS><OutlineNumber>0</OutlineNumber><OutlineLevel>0</OutlineLevel>
+            <Priority>500</Priority><Start>2026-10-05T08:00:00</Start><Finish>2027-01-10T17:00:00</Finish>
+            <Duration>PT560H0M0S</Duration><DurationFormat>7</DurationFormat><Work>PT560H0M0S</Work>
+            <Summary>1</Summary><PercentComplete>50</PercentComplete><PercentWorkComplete>50</PercentWorkComplete><CalendarUID>1</CalendarUID>
+        </Task>
+
+        <Task>
+            <UID>2</UID><ID>1</ID><Name>启动、选题与启动会</Name><Type>1</Type><IsNull>0</IsNull>
+            <CreateDate>2026-11-15T00:00:00</CreateDate><WBS>1</WBS><OutlineNumber>1</OutlineNumber><OutlineLevel>1</OutlineLevel>
+            <Priority>500</Priority><Start>2026-10-05T08:00:00</Start><Finish>2026-10-09T17:00:00</Finish>
+            <Duration>PT40H0M0S</Duration><DurationFormat>7</DurationFormat><Work>PT40H0M0S</Work>
+            <ResumeValid>0</ResumeValid><EffortDriven>0</EffortDriven><Recurring>0</Recurring><OverAllocated>0</OverAllocated><Estimated>0</Estimated><Milestone>0</Milestone>
+            <Summary>0</Summary><PercentComplete>100</PercentComplete><PercentWorkComplete>100</PercentWorkComplete>
+            <ConstraintType>4</ConstraintType><CalendarUID>1</CalendarUID><ConstraintDate>2026-10-05T08:00:00</ConstraintDate><LevelingDelay>0</LevelingDelay><Notes>负责人：A</Notes>
+        </Task>
+
+        <Task>
+            <UID>3</UID><ID>2</ID><Name>介绍 PPT 与可行性分析</Name><Type>1</Type><IsNull>0</IsNull>
+            <CreateDate>2026-11-15T00:00:00</CreateDate><WBS>2</WBS><OutlineNumber>2</OutlineNumber><OutlineLevel>1</OutlineLevel>
+            <Priority>500</Priority><Start>2026-10-12T08:00:00</Start><Finish>2026-10-23T17:00:00</Finish>
+            <Duration>PT80H0M0S</Duration><DurationFormat>7</DurationFormat><Work>PT80H0M0S</Work>
+            <ResumeValid>0</ResumeValid><EffortDriven>0</EffortDriven><Recurring>0</Recurring><OverAllocated>0</OverAllocated><Estimated>0</Estimated><Milestone>0</Milestone>
+            <Summary>0</Summary><PercentComplete>100</PercentComplete><PercentWorkComplete>100</PercentWorkComplete>
+            <ConstraintType>4</ConstraintType><CalendarUID>1</CalendarUID><ConstraintDate>2026-10-12T08:00:00</ConstraintDate><LevelingDelay>0</LevelingDelay><Notes>负责人：A、B</Notes>
+        </Task>
+
+        <Task>
+            <UID>4</UID><ID>3</ID><Name>需求获取与 SRS (M1)</Name><Type>1</Type><IsNull>0</IsNull>
+            <CreateDate>2026-11-15T00:00:00</CreateDate><WBS>3</WBS><OutlineNumber>3</OutlineNumber><OutlineLevel>1</OutlineLevel>
+            <Priority>500</Priority><Start>2026-10-19T08:00:00</Start><Finish>2026-10-30T17:00:00</Finish>
+            <Duration>PT80H0M0S</Duration><DurationFormat>7</DurationFormat><Work>PT80H0M0S</Work>
+            <ResumeValid>0</ResumeValid><EffortDriven>0</EffortDriven><Recurring>0</Recurring><OverAllocated>0</OverAllocated><Estimated>0</Estimated><Milestone>0</Milestone>
+            <Summary>0</Summary><PercentComplete>100</PercentComplete><PercentWorkComplete>100</PercentWorkComplete>
+            <ConstraintType>4</ConstraintType><CalendarUID>1</CalendarUID><ConstraintDate>2026-10-19T08:00:00</ConstraintDate><LevelingDelay>0</LevelingDelay><Notes>负责人：A、C</Notes>
+        </Task>
+
+        <Task>
+            <UID>5</UID><ID>4</ID><Name>原型设计与确认 (M2)</Name><Type>1</Type><IsNull>0</IsNull>
+            <CreateDate>2026-11-15T00:00:00</CreateDate><WBS>4</WBS><OutlineNumber>4</OutlineNumber><OutlineLevel>1</OutlineLevel>
+            <Priority>500</Priority><Start>2026-10-26T08:00:00</Start><Finish>2026-11-06T17:00:00</Finish>
+            <Duration>PT80H0M0S</Duration><DurationFormat>7</DurationFormat><Work>PT80H0M0S</Work>
+            <ResumeValid>0</ResumeValid><EffortDriven>0</EffortDriven><Recurring>0</Recurring><OverAllocated>0</OverAllocated><Estimated>0</Estimated><Milestone>0</Milestone>
+            <Summary>0</Summary><PercentComplete>100</PercentComplete><PercentWorkComplete>100</PercentWorkComplete>
+            <ConstraintType>4</ConstraintType><CalendarUID>1</CalendarUID><ConstraintDate>2026-10-26T08:00:00</ConstraintDate><LevelingDelay>0</LevelingDelay><Notes>负责人：A、B、C</Notes>
+        </Task>
+
+        <Task>
+            <UID>9</UID><ID>5</ID><Name>总体架构与部署设计</Name><Type>1</Type><IsNull>0</IsNull>
+            <CreateDate>2026-11-15T00:00:00</CreateDate><WBS>5</WBS><OutlineNumber>5</OutlineNumber><OutlineLevel>1</OutlineLevel>
+            <Priority>500</Priority><Start>2026-11-02T08:00:00</Start><Finish>2026-11-13T17:00:00</Finish>
+            <Duration>PT80H0M0S</Duration><DurationFormat>7</DurationFormat><Work>PT80H0M0S</Work>
+            <ResumeValid>0</ResumeValid><EffortDriven>0</EffortDriven><Recurring>0</Recurring><OverAllocated>0</OverAllocated><Estimated>0</Estimated><Milestone>0</Milestone>
+            <Summary>0</Summary><PercentComplete>100</PercentComplete><PercentWorkComplete>100</PercentWorkComplete>
+            <ConstraintType>4</ConstraintType><CalendarUID>1</CalendarUID><ConstraintDate>2026-11-02T08:00:00</ConstraintDate><LevelingDelay>0</LevelingDelay><Notes>负责人：C</Notes>
+        </Task>
+
+        <Task>
+            <UID>10</UID><ID>6</ID><Name>数据库与接口设计</Name><Type>1</Type><IsNull>0</IsNull>
+            <CreateDate>2026-11-15T00:00:00</CreateDate><WBS>6</WBS><OutlineNumber>6</OutlineNumber><OutlineLevel>1</OutlineLevel>
+            <Priority>500</Priority><Start>2026-11-02T08:00:00</Start><Finish>2026-11-13T17:00:00</Finish>
+            <Duration>PT80H0M0S</Duration><DurationFormat>7</DurationFormat><Work>PT80H0M0S</Work>
+            <ResumeValid>0</ResumeValid><EffortDriven>0</EffortDriven><Recurring>0</Recurring><OverAllocated>0</OverAllocated><Estimated>0</Estimated><Milestone>0</Milestone>
+            <Summary>0</Summary><PercentComplete>100</PercentComplete><PercentWorkComplete>100</PercentWorkComplete>
+            <ConstraintType>4</ConstraintType><CalendarUID>1</CalendarUID><ConstraintDate>2026-11-02T08:00:00</ConstraintDate><LevelingDelay>0</LevelingDelay><Notes>负责人：C、A</Notes>
+        </Task>
+
+        <Task>
+            <UID>11</UID><ID>7</ID><Name>详细设计</Name><Type>1</Type><IsNull>0</IsNull>
+            <CreateDate>2026-11-15T00:00:00</CreateDate><WBS>7</WBS><OutlineNumber>7</OutlineNumber><OutlineLevel>1</OutlineLevel>
+            <Priority>500</Priority><Start>2026-11-09T08:00:00</Start><Finish>2026-11-20T17:00:00</Finish>
+            <Duration>PT80H0M0S</Duration><DurationFormat>7</DurationFormat><Work>PT80H0M0S</Work>
+            <ResumeValid>0</ResumeValid><EffortDriven>0</EffortDriven><Recurring>0</Recurring><OverAllocated>0</OverAllocated><Estimated>0</Estimated><Milestone>0</Milestone>
+            <Summary>0</Summary><PercentComplete>60</PercentComplete><PercentWorkComplete>60</PercentWorkComplete>
+            <ConstraintType>4</ConstraintType><CalendarUID>1</CalendarUID><ConstraintDate>2026-11-09T08:00:00</ConstraintDate><LevelingDelay>0</LevelingDelay><Notes>负责人：B、A</Notes>
+        </Task>
+
+        <Task>
+            <UID>12</UID><ID>8</ID><Name>总体设计报告</Name><Type>1</Type><IsNull>0</IsNull>
+            <CreateDate>2026-11-15T00:00:00</CreateDate><WBS>8</WBS><OutlineNumber>8</OutlineNumber><OutlineLevel>1</OutlineLevel>
+            <Priority>500</Priority><Start>2026-11-16T08:00:00</Start><Finish>2026-11-20T17:00:00</Finish>
+            <Duration>PT40H0M0S</Duration><DurationFormat>7</DurationFormat><Work>PT40H0M0S</Work>
+            <ResumeValid>0</ResumeValid><EffortDriven>0</EffortDriven><Recurring>0</Recurring><OverAllocated>0</OverAllocated><Estimated>0</Estimated><Milestone>0</Milestone>
+            <Summary>0</Summary><PercentComplete>100</PercentComplete><PercentWorkComplete>100</PercentWorkComplete>
+            <ConstraintType>4</ConstraintType><CalendarUID>1</CalendarUID><ConstraintDate>2026-11-16T08:00:00</ConstraintDate><LevelingDelay>0</LevelingDelay><Notes>负责人：A、C</Notes>
+        </Task>
+
+        <Task>
+            <UID>14</UID><ID>9</ID><Name>后端框架与认证</Name><Type>1</Type><IsNull>0</IsNull>
+            <CreateDate>2026-11-15T00:00:00</CreateDate><WBS>9</WBS><OutlineNumber>9</OutlineNumber><OutlineLevel>1</OutlineLevel>
+            <Priority>500</Priority><Start>2026-11-09T08:00:00</Start><Finish>2026-11-20T17:00:00</Finish>
+            <Duration>PT80H0M0S</Duration><DurationFormat>7</DurationFormat><Work>PT80H0M0S</Work>
+            <ResumeValid>0</ResumeValid><EffortDriven>0</EffortDriven><Recurring>0</Recurring><OverAllocated>0</OverAllocated><Estimated>0</Estimated><Milestone>0</Milestone>
+            <Summary>0</Summary><PercentComplete>0</PercentComplete><PercentWorkComplete>0</PercentWorkComplete>
+            <ConstraintType>4</ConstraintType><CalendarUID>1</CalendarUID><ConstraintDate>2026-11-09T08:00:00</ConstraintDate><LevelingDelay>0</LevelingDelay><Notes>负责人：C</Notes>
+        </Task>
+
+        <Task>
+            <UID>15</UID><ID>10</ID><Name>壁纸业务接口</Name><Type>1</Type><IsNull>0</IsNull>
+            <CreateDate>2026-11-15T00:00:00</CreateDate><WBS>10</WBS><OutlineNumber>10</OutlineNumber><OutlineLevel>1</OutlineLevel>
+            <Priority>500</Priority><Start>2026-11-16T08:00:00</Start><Finish>2026-12-04T17:00:00</Finish>
+            <Duration>PT120H0M0S</Duration><DurationFormat>7</DurationFormat><Work>PT120H0M0S</Work>
+            <ResumeValid>0</ResumeValid><EffortDriven>0</EffortDriven><Recurring>0</Recurring><OverAllocated>0</OverAllocated><Estimated>0</Estimated><Milestone>0</Milestone>
+            <Summary>0</Summary><PercentComplete>0</PercentComplete><PercentWorkComplete>0</PercentWorkComplete>
+            <ConstraintType>4</ConstraintType><CalendarUID>1</CalendarUID><ConstraintDate>2026-11-16T08:00:00</ConstraintDate><LevelingDelay>0</LevelingDelay><Notes>负责人：C</Notes>
+        </Task>
+
+        <Task>
+            <UID>16</UID><ID>11</ID><Name>用户端页面开发</Name><Type>1</Type><IsNull>0</IsNull>
+            <CreateDate>2026-11-15T00:00:00</CreateDate><WBS>11</WBS><OutlineNumber>11</OutlineNumber><OutlineLevel>1</OutlineLevel>
+            <Priority>500</Priority><Start>2026-11-16T08:00:00</Start><Finish>2026-12-11T17:00:00</Finish>
+            <Duration>PT160H0M0S</Duration><DurationFormat>7</DurationFormat><Work>PT160H0M0S</Work>
+            <ResumeValid>0</ResumeValid><EffortDriven>0</EffortDriven><Recurring>0</Recurring><OverAllocated>0</OverAllocated><Estimated>0</Estimated><Milestone>0</Milestone>
+            <Summary>0</Summary><PercentComplete>0</PercentComplete><PercentWorkComplete>0</PercentWorkComplete>
+            <ConstraintType>4</ConstraintType><CalendarUID>1</CalendarUID><ConstraintDate>2026-11-16T08:00:00</ConstraintDate><LevelingDelay>0</LevelingDelay><Notes>负责人：B</Notes>
+        </Task>
+
+        <Task>
+            <UID>17</UID><ID>12</ID><Name>后台与审核接口</Name><Type>1</Type><IsNull>0</IsNull>
+            <CreateDate>2026-11-15T00:00:00</CreateDate><WBS>12</WBS><OutlineNumber>12</OutlineNumber><OutlineLevel>1</OutlineLevel>
+            <Priority>500</Priority><Start>2026-11-30T08:00:00</Start><Finish>2026-12-11T17:00:00</Finish>
+            <Duration>PT80H0M0S</Duration><DurationFormat>7</DurationFormat><Work>PT80H0M0S</Work>
+            <ResumeValid>0</ResumeValid><EffortDriven>0</EffortDriven><Recurring>0</Recurring><OverAllocated>0</OverAllocated><Estimated>0</Estimated><Milestone>0</Milestone>
+            <Summary>0</Summary><PercentComplete>0</PercentComplete><PercentWorkComplete>0</PercentWorkComplete>
+            <ConstraintType>4</ConstraintType><CalendarUID>1</CalendarUID><ConstraintDate>2026-11-30T08:00:00</ConstraintDate><LevelingDelay>0</LevelingDelay><Notes>负责人：B、C</Notes>
+        </Task>
+
+        <Task>
+            <UID>18</UID><ID>13</ID><Name>前后端联调 (M3)</Name><Type>1</Type><IsNull>0</IsNull>
+            <CreateDate>2026-11-15T00:00:00</CreateDate><WBS>13</WBS><OutlineNumber>13</OutlineNumber><OutlineLevel>1</OutlineLevel>
+            <Priority>500</Priority><Start>2026-12-07T08:00:00</Start><Finish>2026-12-11T17:00:00</Finish>
+            <Duration>PT40H0M0S</Duration><DurationFormat>7</DurationFormat><Work>PT40H0M0S</Work>
+            <ResumeValid>0</ResumeValid><EffortDriven>0</EffortDriven><Recurring>0</Recurring><OverAllocated>0</OverAllocated><Estimated>0</Estimated><Milestone>0</Milestone>
+            <Summary>0</Summary><PercentComplete>0</PercentComplete><PercentWorkComplete>0</PercentWorkComplete>
+            <ConstraintType>4</ConstraintType><CalendarUID>1</CalendarUID><ConstraintDate>2026-12-07T08:00:00</ConstraintDate><LevelingDelay>0</LevelingDelay><Notes>负责人：A、B、C</Notes>
+        </Task>
+
+        <Task>
+            <UID>21</UID><ID>14</ID><Name>测试用例与功能测试</Name><Type>1</Type><IsNull>0</IsNull>
+            <CreateDate>2026-11-15T00:00:00</CreateDate><WBS>14</WBS><OutlineNumber>14</OutlineNumber><OutlineLevel>1</OutlineLevel>
+            <Priority>500</Priority><Start>2026-12-14T08:00:00</Start><Finish>2026-12-25T17:00:00</Finish>
+            <Duration>PT80H0M0S</Duration><DurationFormat>7</DurationFormat><Work>PT80H0M0S</Work>
+            <ResumeValid>0</ResumeValid><EffortDriven>0</EffortDriven><Recurring>0</Recurring><OverAllocated>0</OverAllocated><Estimated>0</Estimated><Milestone>0</Milestone>
+            <Summary>0</Summary><PercentComplete>0</PercentComplete><PercentWorkComplete>0</PercentWorkComplete>
+            <ConstraintType>4</ConstraintType><CalendarUID>1</CalendarUID><ConstraintDate>2026-12-14T08:00:00</ConstraintDate><LevelingDelay>0</LevelingDelay><Notes>负责人：A、B、C</Notes>
+        </Task>
+
+        <Task>
+            <UID>22</UID><ID>15</ID><Name>性能与安全测试</Name><Type>1</Type><IsNull>0</IsNull>
+            <CreateDate>2026-11-15T00:00:00</CreateDate><WBS>15</WBS><OutlineNumber>15</OutlineNumber><OutlineLevel>1</OutlineLevel>
+            <Priority>500</Priority><Start>2026-12-21T08:00:00</Start><Finish>2027-01-01T17:00:00</Finish>
+            <Duration>PT80H0M0S</Duration><DurationFormat>7</DurationFormat><Work>PT80H0M0S</Work>
+            <ResumeValid>0</ResumeValid><EffortDriven>0</EffortDriven><Recurring>0</Recurring><OverAllocated>0</OverAllocated><Estimated>0</Estimated><Milestone>0</Milestone>
+            <Summary>0</Summary><PercentComplete>0</PercentComplete><PercentWorkComplete>0</PercentWorkComplete>
+            <ConstraintType>4</ConstraintType><CalendarUID>1</CalendarUID><ConstraintDate>2026-12-21T08:00:00</ConstraintDate><LevelingDelay>0</LevelingDelay><Notes>负责人：C、A</Notes>
+        </Task>
+
+        <Task>
+            <UID>23</UID><ID>16</ID><Name>缺陷修复与回归 (M4)</Name><Type>1</Type><IsNull>0</IsNull>
+            <CreateDate>2026-11-15T00:00:00</CreateDate><WBS>16</WBS><OutlineNumber>16</OutlineNumber><OutlineLevel>1</OutlineLevel>
+            <Priority>500</Priority><Start>2026-12-28T08:00:00</Start><Finish>2027-01-01T17:00:00</Finish>
+            <Duration>PT40H0M0S</Duration><DurationFormat>7</DurationFormat><Work>PT40H0M0S</Work>
+            <ResumeValid>0</ResumeValid><EffortDriven>0</EffortDriven><Recurring>0</Recurring><OverAllocated>0</OverAllocated><Estimated>0</Estimated><Milestone>0</Milestone>
+            <Summary>0</Summary><PercentComplete>0</PercentComplete><PercentWorkComplete>0</PercentWorkComplete>
+            <ConstraintType>4</ConstraintType><CalendarUID>1</CalendarUID><ConstraintDate>2026-12-28T08:00:00</ConstraintDate><LevelingDelay>0</LevelingDelay><Notes>负责人：B、C</Notes>
+        </Task>
+
+        <Task>
+            <UID>26</UID><ID>17</ID><Name>总结与验收 (M5)</Name><Type>1</Type><IsNull>0</IsNull>
+            <CreateDate>2026-11-15T00:00:00</CreateDate><WBS>17</WBS><OutlineNumber>17</OutlineNumber><OutlineLevel>1</OutlineLevel>
+            <Priority>500</Priority><Start>2027-01-04T08:00:00</Start><Finish>2027-01-08T17:00:00</Finish>
+            <Duration>PT40H0M0S</Duration><DurationFormat>7</DurationFormat><Work>PT40H0M0S</Work>
+            <ResumeValid>0</ResumeValid><EffortDriven>0</EffortDriven><Recurring>0</Recurring><OverAllocated>0</OverAllocated><Estimated>0</Estimated><Milestone>0</Milestone>
+            <Summary>0</Summary><PercentComplete>0</PercentComplete><PercentWorkComplete>0</PercentWorkComplete>
+            <ConstraintType>4</ConstraintType><CalendarUID>1</CalendarUID><ConstraintDate>2027-01-04T08:00:00</ConstraintDate><LevelingDelay>0</LevelingDelay><Notes>负责人：A、B、C</Notes>
+        </Task>
+    </Tasks>
+
+    <Resources>
+        <Resource><UID>1</UID><ID>1</ID><Name>谷倪海</Name><Type>1</Type><IsNull>0</IsNull><MaxUnits>1</MaxUnits><StandardRate>0</StandardRate><OvertimeRate>0</OvertimeRate><CalendarUID>1</CalendarUID></Resource>
+        <Resource><UID>2</UID><ID>2</ID><Name>胡浩淼</Name><Type>1</Type><IsNull>0</IsNull><MaxUnits>1</MaxUnits><StandardRate>0</StandardRate><OvertimeRate>0</OvertimeRate><CalendarUID>1</CalendarUID></Resource>
+        <Resource><UID>3</UID><ID>3</ID><Name>刘东</Name><Type>1</Type><IsNull>0</IsNull><MaxUnits>1</MaxUnits><StandardRate>0</StandardRate><OvertimeRate>0</OvertimeRate><CalendarUID>1</CalendarUID></Resource>
+    </Resources>
+
+    <Assignments>
+        <Assignment><UID>1</UID><ID>1</ID><TaskUID>2</TaskUID><ResourceUID>1</ResourceUID><Units>1</Units><Work>PT40H0M0S</Work><RemainingWork>PT0H0M0S</RemainingWork><Start>2026-10-05T08:00:00</Start><Finish>2026-10-09T17:00:00</Finish><PercentWorkComplete>100</PercentWorkComplete></Assignment>
+        <Assignment><UID>2</UID><ID>2</ID><TaskUID>3</TaskUID><ResourceUID>1</ResourceUID><Units>1</Units><Work>PT40H0M0S</Work><RemainingWork>PT0H0M0S</RemainingWork><Start>2026-10-12T08:00:00</Start><Finish>2026-10-23T17:00:00</Finish><PercentWorkComplete>100</PercentWorkComplete></Assignment>
+        <Assignment><UID>3</UID><ID>3</ID><TaskUID>3</TaskUID><ResourceUID>2</ResourceUID><Units>1</Units><Work>PT40H0M0S</Work><RemainingWork>PT0H0M0S</RemainingWork><Start>2026-10-12T08:00:00</Start><Finish>2026-10-23T17:00:00</Finish><PercentWorkComplete>100</PercentWorkComplete></Assignment>
+        <Assignment><UID>4</UID><ID>4</ID><TaskUID>4</TaskUID><ResourceUID>1</ResourceUID><Units>1</Units><Work>PT40H0M0S</Work><RemainingWork>PT0H0M0S</RemainingWork><Start>2026-10-19T08:00:00</Start><Finish>2026-10-30T17:00:00</Finish><PercentWorkComplete>100</PercentWorkComplete></Assignment>
+        <Assignment><UID>5</UID><ID>5</ID><TaskUID>4</TaskUID><ResourceUID>3</ResourceUID><Units>1</Units><Work>PT40H0M0S</Work><RemainingWork>PT0H0M0S</RemainingWork><Start>2026-10-19T08:00:00</Start><Finish>2026-10-30T17:00:00</Finish><PercentWorkComplete>100</PercentWorkComplete></Assignment>
+        <Assignment><UID>6</UID><ID>6</ID><TaskUID>5</TaskUID><ResourceUID>1</ResourceUID><Units>1</Units><Work>PT27H0M0S</Work><RemainingWork>PT0H0M0S</RemainingWork><Start>2026-10-26T08:00:00</Start><Finish>2026-11-06T17:00:00</Finish><PercentWorkComplete>100</PercentWorkComplete></Assignment>
+        <Assignment><UID>7</UID><ID>7</ID><TaskUID>5</TaskUID><ResourceUID>2</ResourceUID><Units>1</Units><Work>PT27H0M0S</Work><RemainingWork>PT0H0M0S</RemainingWork><Start>2026-10-26T08:00:00</Start><Finish>2026-11-06T17:00:00</Finish><PercentWorkComplete>100</PercentWorkComplete></Assignment>
+        <Assignment><UID>8</UID><ID>8</ID><TaskUID>5</TaskUID><ResourceUID>3</ResourceUID><Units>1</Units><Work>PT27H0M0S</Work><RemainingWork>PT0H0M0S</RemainingWork><Start>2026-10-26T08:00:00</Start><Finish>2026-11-06T17:00:00</Finish><PercentWorkComplete>100</PercentWorkComplete></Assignment>
+        <Assignment><UID>9</UID><ID>9</ID><TaskUID>9</TaskUID><ResourceUID>3</ResourceUID><Units>1</Units><Work>PT80H0M0S</Work><RemainingWork>PT0H0M0S</RemainingWork><Start>2026-11-02T08:00:00</Start><Finish>2026-11-13T17:00:00</Finish><PercentWorkComplete>100</PercentWorkComplete></Assignment>
+        <Assignment><UID>10</UID><ID>10</ID><TaskUID>10</TaskUID><ResourceUID>3</ResourceUID><Units>1</Units><Work>PT40H0M0S</Work><RemainingWork>PT0H0M0S</RemainingWork><Start>2026-11-02T08:00:00</Start><Finish>2026-11-13T17:00:00</Finish><PercentWorkComplete>100</PercentWorkComplete></Assignment>
+        <Assignment><UID>11</UID><ID>11</ID><TaskUID>10</TaskUID><ResourceUID>1</ResourceUID><Units>1</Units><Work>PT40H0M0S</Work><RemainingWork>PT0H0M0S</RemainingWork><Start>2026-11-02T08:00:00</Start><Finish>2026-11-13T17:00:00</Finish><PercentWorkComplete>100</PercentWorkComplete></Assignment>
+        <Assignment><UID>12</UID><ID>12</ID><TaskUID>11</TaskUID><ResourceUID>2</ResourceUID><Units>1</Units><Work>PT40H0M0S</Work><RemainingWork>PT16H0M0S</RemainingWork><Start>2026-11-09T08:00:00</Start><Finish>2026-11-20T17:00:00</Finish><PercentWorkComplete>60</PercentWorkComplete></Assignment>
+        <Assignment><UID>13</UID><ID>13</ID><TaskUID>11</TaskUID><ResourceUID>1</ResourceUID><Units>1</Units><Work>PT40H0M0S</Work><RemainingWork>PT16H0M0S</RemainingWork><Start>2026-11-09T08:00:00</Start><Finish>2026-11-20T17:00:00</Finish><PercentWorkComplete>60</PercentWorkComplete></Assignment>
+        <Assignment><UID>14</UID><ID>14</ID><TaskUID>12</TaskUID><ResourceUID>1</ResourceUID><Units>1</Units><Work>PT20H0M0S</Work><RemainingWork>PT0H0M0S</RemainingWork><Start>2026-11-16T08:00:00</Start><Finish>2026-11-20T17:00:00</Finish><PercentWorkComplete>100</PercentWorkComplete></Assignment>
+        <Assignment><UID>15</UID><ID>15</ID><TaskUID>12</TaskUID><ResourceUID>3</ResourceUID><Units>1</Units><Work>PT20H0M0S</Work><RemainingWork>PT0H0M0S</RemainingWork><Start>2026-11-16T08:00:00</Start><Finish>2026-11-20T17:00:00</Finish><PercentWorkComplete>100</PercentWorkComplete></Assignment>
+        <Assignment><UID>16</UID><ID>16</ID><TaskUID>14</TaskUID><ResourceUID>3</ResourceUID><Units>1</Units><Work>PT80H0M0S</Work><RemainingWork>PT80H0M0S</RemainingWork><Start>2026-11-09T08:00:00</Start><Finish>2026-11-20T17:00:00</Finish><PercentWorkComplete>0</PercentWorkComplete></Assignment>
+        <Assignment><UID>17</UID><ID>17</ID><TaskUID>15</TaskUID><ResourceUID>3</ResourceUID><Units>1</Units><Work>PT120H0M0S</Work><RemainingWork>PT120H0M0S</RemainingWork><Start>2026-11-16T08:00:00</Start><Finish>2026-12-04T17:00:00</Finish><PercentWorkComplete>0</PercentWorkComplete></Assignment>
+        <Assignment><UID>18</UID><ID>18</ID><TaskUID>16</TaskUID><ResourceUID>2</ResourceUID><Units>1</Units><Work>PT160H0M0S</Work><RemainingWork>PT160H0M0S</RemainingWork><Start>2026-11-16T08:00:00</Start><Finish>2026-12-11T17:00:00</Finish><PercentWorkComplete>0</PercentWorkComplete></Assignment>
+        <Assignment><UID>19</UID><ID>19</ID><TaskUID>17</TaskUID><ResourceUID>2</ResourceUID><Units>1</Units><Work>PT40H0M0S</Work><RemainingWork>PT40H0M0S</RemainingWork><Start>2026-11-30T08:00:00</Start><Finish>2026-12-11T17:00:00</Finish><PercentWorkComplete>0</PercentWorkComplete></Assignment>
+        <Assignment><UID>20</UID><ID>20</ID><TaskUID>17</TaskUID><ResourceUID>3</ResourceUID><Units>1</Units><Work>PT40H0M0S</Work><RemainingWork>PT40H0M0S</RemainingWork><Start>2026-11-30T08:00:00</Start><Finish>2026-12-11T17:00:00</Finish><PercentWorkComplete>0</PercentWorkComplete></Assignment>
+        <Assignment><UID>21</UID><ID>21</ID><TaskUID>18</TaskUID><ResourceUID>1</ResourceUID><Units>1</Units><Work>PT13H0M0S</Work><RemainingWork>PT13H0M0S</RemainingWork><Start>2026-12-07T08:00:00</Start><Finish>2026-12-11T17:00:00</Finish><PercentWorkComplete>0</PercentWorkComplete></Assignment>
+        <Assignment><UID>22</UID><ID>22</ID><TaskUID>18</TaskUID><ResourceUID>2</ResourceUID><Units>1</Units><Work>PT13H0M0S</Work><RemainingWork>PT13H0M0S</RemainingWork><Start>2026-12-07T08:00:00</Start><Finish>2026-12-11T17:00:00</Finish><PercentWorkComplete>0</PercentWorkComplete></Assignment>
+        <Assignment><UID>23</UID><ID>23</ID><TaskUID>18</TaskUID><ResourceUID>3</ResourceUID><Units>1</Units><Work>PT13H0M0S</Work><RemainingWork>PT13H0M0S</RemainingWork><Start>2026-12-07T08:00:00</Start><Finish>2026-12-11T17:00:00</Finish><PercentWorkComplete>0</PercentWorkComplete></Assignment>
+        <Assignment><UID>24</UID><ID>24</ID><TaskUID>21</TaskUID><ResourceUID>1</ResourceUID><Units>1</Units><Work>PT27H0M0S</Work><RemainingWork>PT27H0M0S</RemainingWork><Start>2026-12-14T08:00:00</Start><Finish>2026-12-25T17:00:00</Finish><PercentWorkComplete>0</PercentWorkComplete></Assignment>
+        <Assignment><UID>25</UID><ID>25</ID><TaskUID>21</TaskUID><ResourceUID>2</ResourceUID><Units>1</Units><Work>PT27H0M0S</Work><RemainingWork>PT27H0M0S</RemainingWork><Start>2026-12-14T08:00:00</Start><Finish>2026-12-25T17:00:00</Finish><PercentWorkComplete>0</PercentWorkComplete></Assignment>
+        <Assignment><UID>26</UID><ID>26</ID><TaskUID>21</TaskUID><ResourceUID>3</ResourceUID><Units>1</Units><Work>PT27H0M0S</Work><RemainingWork>PT27H0M0S</RemainingWork><Start>2026-12-14T08:00:00</Start><Finish>2026-12-25T17:00:00</Finish><PercentWorkComplete>0</PercentWorkComplete></Assignment>
+        <Assignment><UID>27</UID><ID>27</ID><TaskUID>22</TaskUID><ResourceUID>3</ResourceUID><Units>1</Units><Work>PT40H0M0S</Work><RemainingWork>PT40H0M0S</RemainingWork><Start>2026-12-21T08:00:00</Start><Finish>2027-01-01T17:00:00</Finish><PercentWorkComplete>0</PercentWorkComplete></Assignment>
+        <Assignment><UID>28</UID><ID>28</ID><TaskUID>22</TaskUID><ResourceUID>1</ResourceUID><Units>1</Units><Work>PT40H0M0S</Work><RemainingWork>PT40H0M0S</RemainingWork><Start>2026-12-21T08:00:00</Start><Finish>2027-01-01T17:00:00</Finish><PercentWorkComplete>0</PercentWorkComplete></Assignment>
+        <Assignment><UID>29</UID><ID>29</ID><TaskUID>23</TaskUID><ResourceUID>2</ResourceUID><Units>1</Units><Work>PT20H0M0S</Work><RemainingWork>PT20H0M0S</RemainingWork><Start>2026-12-28T08:00:00</Start><Finish>2027-01-01T17:00:00</Finish><PercentWorkComplete>0</PercentWorkComplete></Assignment>
+        <Assignment><UID>30</UID><ID>30</ID><TaskUID>23</TaskUID><ResourceUID>3</ResourceUID><Units>1</Units><Work>PT20H0M0S</Work><RemainingWork>PT20H0M0S</RemainingWork><Start>2026-12-28T08:00:00</Start><Finish>2027-01-01T17:00:00</Finish><PercentWorkComplete>0</PercentWorkComplete></Assignment>
+        <Assignment><UID>31</UID><ID>31</ID><TaskUID>26</TaskUID><ResourceUID>1</ResourceUID><Units>1</Units><Work>PT13H0M0S</Work><RemainingWork>PT13H0M0S</RemainingWork><Start>2027-01-04T08:00:00</Start><Finish>2027-01-08T17:00:00</Finish><PercentWorkComplete>0</PercentWorkComplete></Assignment>
+        <Assignment><UID>32</UID><ID>32</ID><TaskUID>26</TaskUID><ResourceUID>2</ResourceUID><Units>1</Units><Work>PT13H0M0S</Work><RemainingWork>PT13H0M0S</RemainingWork><Start>2027-01-04T08:00:00</Start><Finish>2027-01-08T17:00:00</Finish><PercentWorkComplete>0</PercentWorkComplete></Assignment>
+        <Assignment><UID>33</UID><ID>33</ID><TaskUID>26</TaskUID><ResourceUID>3</ResourceUID><Units>1</Units><Work>PT13H0M0S</Work><RemainingWork>PT13H0M0S</RemainingWork><Start>2027-01-04T08:00:00</Start><Finish>2027-01-08T17:00:00</Finish><PercentWorkComplete>0</PercentWorkComplete></Assignment>
+    </Assignments>
+</Project>

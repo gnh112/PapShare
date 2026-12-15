@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ChangeListManager">
+    <list default="true" id="2d56e2b2-2433-4ce3-9802-5c24d28394da" name="更改" comment="项目总体分析1.0">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/PapperShare 总体设计报告.docx" beforeDir="false" afterPath="$PROJECT_DIR$/PapperShare 总体设计报告.docx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/PapperShare 项目开发计划书.docx" beforeDir="false" afterPath="$PROJECT_DIR$/PapperShare 项目开发计划书.docx" afterDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+    <option name="RESET_MODE" value="MIXED" />
+  </component>
+  <component name="GitHubPullRequestSearchHistory">{
+  &quot;lastFilter&quot;: {
+    &quot;state&quot;: &quot;OPEN&quot;,
+    &quot;assignee&quot;: &quot;dong-lean&quot;
+  }
+}</component>
+  <component name="GithubPullRequestsUISettings">{
+  &quot;selectedUrlAndAccountId&quot;: {
+    &quot;url&quot;: &quot;https://github.com/dong-lean/PapShare.git&quot;,
+    &quot;accountId&quot;: &quot;4ec06d72-c31a-41ec-9d8c-68109a978701&quot;
+  }
+}</component>
+  <component name="ProjectColorInfo">{
+  &quot;customColor&quot;: &quot;&quot;,
+  &quot;associatedIndex&quot;: 7
+}</component>
+  <component name="ProjectId" id="3Llibn4CEEvZhbxgwsUCC7RXfeG" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "codeWithMe.voiceChat.enabledByDefault": "false",
+    "git-widget-placeholder": "master",
+    "kotlin-language-version-configured": "true",
+    "nodejs_package_manager_path": "npm",
+    "vue.rearranger.settings.migration": "true"
+  }
+}]]></component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="默认任务">
+      <changelist id="2d56e2b2-2433-4ce3-9802-5c24d28394da" name="更改" comment="" />
+      <created>1794035128909</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1794035128909</updated>
+      <workItem from="1794035129969" duration="215000" />
+      <workItem from="1794384846867" duration="1873000" />
+      <workItem from="1794735756250" duration="389000" />
+      <workItem from="1794740536471" duration="900000" />
+      <workItem from="1794981469940" duration="1624000" />
+      <workItem from="1795774582437" duration="380000" />
+    </task>
+    <task id="LOCAL-00001" summary="需求分析">
+      <option name="closed" value="true" />
+      <created>1794035153578</created>
+      <option name="number" value="00001" />
+      <option name="presentableId" value="LOCAL-00001" />
+      <option name="project" value="LOCAL" />
+      <updated>1794035153578</updated>
+    </task>
+    <task id="LOCAL-00002" summary="需求分析">
+      <option name="closed" value="true" />
+      <created>1794035298411</created>
+      <option name="number" value="00002" />
+      <option name="presentableId" value="LOCAL-00002" />
+      <option name="project" value="LOCAL" />
+      <updated>1794035298411</updated>
+    </task>
+    <task id="LOCAL-00003" summary="项目开发计划书1.2">
+      <option name="closed" value="true" />
+      <created>1794385336898</created>
+      <option name="number" value="00003" />
+      <option name="presentableId" value="LOCAL-00003" />
+      <option name="project" value="LOCAL" />
+      <updated>1794385336898</updated>
+    </task>
+    <task id="LOCAL-00004" summary="项目总体分析1.0">
+      <option name="closed" value="true" />
+      <created>1794735898177</created>
+      <option name="number" value="00004" />
+      <option name="presentableId" value="LOCAL-00004" />
+      <option name="project" value="LOCAL" />
+      <updated>1794735898177</updated>
+    </task>
+    <task id="LOCAL-00005" summary="项目总体分析1.0">
+      <option name="closed" value="true" />
+      <created>1794735954988</created>
+      <option name="number" value="00005" />
+      <option name="presentableId" value="LOCAL-00005" />
+      <option name="project" value="LOCAL" />
+      <updated>1794735954988</updated>
+    </task>
+    <option name="localTasksCounter" value="6" />
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+  <component name="Vcs.Log.Tabs.Properties">
+    <option name="TAB_STATES">
+      <map>
+        <entry key="MAIN">
+          <value>
+            <State />
+          </value>
+        </entry>
+      </map>
+    </option>
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="需求分析" />
+    <MESSAGE value="项目开发计划书1.2" />
+    <MESSAGE value="项目总体分析1.0" />
+    <MESSAGE value="项目总体设计分析1.0" />
+    <option name="LAST_COMMIT_MESSAGE" value="项目总体设计分析1.0" />
+  </component>
+</project>
