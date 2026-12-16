@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ChangeListManager">
+    <list default="true" id="2d56e2b2-2433-4ce3-9802-5c24d28394da" name="更改" comment="项目总体设计和详细设计">
+      <change beforePath="$PROJECT_DIR$/PapperShare 项目开发计划书.docx" beforeDir="false" afterPath="$PROJECT_DIR$/PapperShare 项目开发计划书.docx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/会议纪要4(可行性分析).docx" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/会议纪要5（srs）(1).docx" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/会议纪要6(总体)(1).docx" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/会议纪要7(详细设计).docx" beforeDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="GithubPullRequestsUISettings"><![CDATA[{
+  "selectedUrlAndAccountId": {
+    "url": "https://github.com/dong-lean/PapShare.git",
+    "accountId": "4ec06d72-c31a-41ec-9d8c-68109a978701"
+  }
+}]]></component>
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "git-widget-placeholder": "master"
+  }
+}]]></component>
+  <component name="TaskManager">
+    <servers />
+  </component>
+  <component name="Vcs.Log.Tabs.Properties">
+    <option name="TAB_STATES">
+      <map>
+        <entry key="MAIN">
+          <value>
+            <State />
+          </value>
+        </entry>
+      </map>
+    </option>
+  </component>
+</project>
