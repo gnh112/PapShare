@@ -100,4 +100,19 @@ router.beforeEach((to) => {
   return true
 })
 
+// 弱网下路由 chunk 拉取失败时，自动整页重载一次，避免停在空白页
+router.onError((error, to) => {
+  const msg = String(error?.message || '')
+  const isChunk =
+    /dynamically imported module|Importing a module script failed|Failed to fetch/i.test(msg)
+  if (!isChunk) return
+  const key = 'chunk-retry:' + (to?.fullPath || '')
+  if (sessionStorage.getItem(key)) {
+    sessionStorage.removeItem(key)
+    return
+  }
+  sessionStorage.setItem(key, '1')
+  window.location.assign(to?.fullPath || window.location.pathname)
+})
+
 export default router
