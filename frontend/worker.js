@@ -28,7 +28,15 @@ export default {
       return new Response(res.body, { status: res.status, headers: out })
     }
 
-    // 2) 其余请求交给静态资源，找不到按 SPA 规则回退 index.html
-    return env.ASSETS.fetch(request)
+    // 2) 静态资源：命中就直接返回，缺失就如实 404（不能回退成 HTML）
+    const res = await env.ASSETS.fetch(request)
+    if (res.status !== 404) return res
+
+    // 3) 只有页面导航才回退到 index.html，保证刷新 /search 这类子路由不出 404
+    const accept = request.headers.get('accept') || ''
+    if (request.method === 'GET' && accept.includes('text/html')) {
+      return env.ASSETS.fetch(new Request(new URL('/', url).toString(), request))
+    }
+    return res
   }
 }
