@@ -1,0 +1,14 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "papshare",
+  "main": "./worker.js",
+  "compatibility_date": "2026-12-01",
+  "vars": {
+    "API_ORIGIN": "https://api.papershare.cc.cd"
+  },
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application"
+  }
+}
