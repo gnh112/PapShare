@@ -17,5 +17,8 @@ export async function onRequest({ request }) {
     init.body = request.body
   }
 
-  return fetch(target.toString(), init)
+  const res = await fetch(target.toString(), init)
+  const out = new Headers(res.headers)
+  out.set('x-ps-proxy', 'frontend')
+  return new Response(res.body, { status: res.status, headers: out })
 }
