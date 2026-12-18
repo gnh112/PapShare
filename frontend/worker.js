@@ -8,7 +8,7 @@
 // 我的上传、审核等）一律不缓存，否则会出现「点赞数不更新」「看到别人的收藏」这类问题。
 const CACHE_RULES = [
   { match: (p) => p === '/api/wallpapers', ttl: 45 }, // 壁纸列表
-  { match: (p) => p === '/api/wallpapers/tags', ttl: 300 }, // 热门标签，变得很慢
+  { match: (p) => p === '/api/wallpapers/tags', ttl: 60 }, // 热门标签，新标签最多延迟 1 分钟
   { match: (p) => /^\/api\/wallpapers\/user\/\d+$/.test(p), ttl: 60 }, // 某作者的作品列表
   { match: (p) => /^\/api\/wallpapers\/\d+\/comments$/.test(p), ttl: 20 }, // 评论列表
 ]

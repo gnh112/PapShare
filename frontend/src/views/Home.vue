@@ -30,7 +30,7 @@
       <aside class="sidebar">
         <div class="side-card">
           <div class="side-title">热门标签</div>
-          <div class="tag-cloud">
+          <div v-if="hotTags.length" class="tag-cloud">
             <el-tag
               v-for="t in hotTags"
               :key="t.id"
@@ -43,6 +43,7 @@
               {{ t.name }} ({{ t.count }})
             </el-tag>
           </div>
+          <div v-else class="tag-empty">暂无标签</div>
         </div>
       </aside>
 
@@ -50,7 +51,7 @@
       <div class="content">
         <div class="toolbar">
           <div class="section-title" style="margin: 0">
-            <span>{{ activeTags.length ? '筛选结果' : '最新壁纸' }}</span>
+            <span>{{ activeTags.length ? '筛选结果' : sortLabel }}</span>
           </div>
           <div class="toolbar-right">
             <el-radio-group v-model="sort" size="small" @change="fetchList(true)">
@@ -91,7 +92,7 @@
 </template>
 
 <script setup>
-import { ref, onMounted } from 'vue'
+import { ref, computed, onMounted } from 'vue'
 import { Refresh } from '@element-plus/icons-vue'
 import WallpaperCard from '@/components/WallpaperCard.vue'
 // ★ 1. 只保留 getWallpapers
@@ -107,6 +108,16 @@ const total = ref(0)
 const page = ref(1)
 const size = ref(24)
 const sort = ref('latest')
+
+// 列表标题跟随当前排序
+const SORT_LABELS = {
+  latest: '最新壁纸',
+  hot: '最热壁纸',
+  likes: '点赞最多',
+  favorites: '收藏最多',
+  downloads: '下载最多'
+}
+const sortLabel = computed(() => SORT_LABELS[sort.value] || '壁纸列表')
 const loading = ref(false)
 const activeTags = ref([])
 
@@ -172,7 +183,6 @@ function clearTags() {
 onMounted(() => {
   loadTags()
   loadRecommend()
-  loadTags()
   fetchList(true)
 })
 </script>
@@ -208,6 +218,10 @@ onMounted(() => {
 }
 .cloud-tag {
   cursor: pointer;
+}
+.tag-empty {
+  color: #c0c4cc;
+  font-size: 13px;
 }
 .content {
   flex: 1;
