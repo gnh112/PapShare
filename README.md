@@ -140,6 +140,7 @@ docker compose up -d --build
 | 文档 | 说明 |
 | --- | --- |
 | [docs/README.md](docs/README.md) | 文档总索引与阅读路径 |
+| [docs/PapperShare 用户手册.docx](docs/PapperShare%20用户手册.docx) | 用户操作手册（浏览、搜索、上传、互动、个人中心、管理后台） |
 | [docs/dev/deployment.md](docs/dev/deployment.md) | 部署与运维说明（Docker Compose / 传统部署 / 验证清单） |
 | [docs/dev/api.md](docs/dev/api.md) | REST API 接口文档（30 个接口） |
 | [docs/dev/database.md](docs/dev/database.md) | 数据库表结构与约束说明 |

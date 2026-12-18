@@ -27,6 +27,7 @@
 | [PapperShare 总体设计报告.docx](PapperShare%20总体设计报告.docx) | 总体架构、接口设计、数据结构设计、运行设计、测试计划、实现计划 |
 | [PapperShare 详细设计说明书.docx](PapperShare%20详细设计说明书.docx) | 结构程序设计、审核状态机、界面与过程设计、关键算法、度量与文档控制 |
 | [PapperShare 系统测试报告.docx](PapperShare%20系统测试报告.docx) | 测试计划、单元测试、白盒测试、集成测试、系统测试、缺陷修复与回归记录 |
+| [PapperShare 用户手册.docx](PapperShare%20用户手册.docx) | 面向普通用户、创作者与管理员的系统操作说明（浏览、搜索、上传、互动、个人中心、管理后台） |
 | `会议纪要/` | 可行性分析、SRS、总体设计、详细设计、编码实现与系统测试各阶段会议纪要 |
 | `PapperShare-Logo/` | 项目 Logo 源文件（SVG）与各尺寸 PNG、favicon |
 
