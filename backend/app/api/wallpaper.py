@@ -34,7 +34,7 @@ def get_wallpapers(
     page: int = 1,
     size: int = 10,
     keyword: str | None = None,
-    sort: str = "latest",  # latest, likes, favorites
+    sort: str = "latest",  # latest / hot / likes / favorites / downloads / views
     db: Session = Depends(get_db),
 ):
     query = db.query(Wallpaper).filter(Wallpaper.status == "approved")
@@ -52,11 +52,35 @@ def get_wallpapers(
             )
         )
 
-    if sort == "likes":
-        query = query.order_by(Wallpaper.like_count.desc())
-    elif sort == "favorites":
-        query = query.order_by(Wallpaper.favorite_count.desc())
+    sort = (sort or "latest").lower()
+
+    if sort in ("hot", "popular"):
+        # 热度加权：点赞3 + 收藏4 + 下载2 + 浏览1，同分时新的在前
+        heat = (
+            Wallpaper.like_count * 3
+            + Wallpaper.favorite_count * 4
+            + Wallpaper.download_count * 2
+            + Wallpaper.view_count * 1
+        )
+        query = query.order_by(heat.desc(), Wallpaper.create_time.desc())
+    elif sort in ("likes", "like"):
+        query = query.order_by(
+            Wallpaper.like_count.desc(), Wallpaper.create_time.desc()
+        )
+    elif sort in ("favorites", "favorite", "collects"):
+        query = query.order_by(
+            Wallpaper.favorite_count.desc(), Wallpaper.create_time.desc()
+        )
+    elif sort in ("downloads", "download"):
+        query = query.order_by(
+            Wallpaper.download_count.desc(), Wallpaper.create_time.desc()
+        )
+    elif sort in ("views", "view"):
+        query = query.order_by(
+            Wallpaper.view_count.desc(), Wallpaper.create_time.desc()
+        )
     else:
+        # latest / newest / 未识别的值 → 按上传时间倒序
         query = query.order_by(Wallpaper.create_time.desc())
 
     total = query.count()
@@ -390,24 +414,33 @@ def get_user_wallpapers(
     return Response.success(data={"items": result, "total": total})
 
 
-# 获取热门标签（按关联的已通过壁纸数量倒序）
+# 获取热门标签（按已通过壁纸数量倒序，同数量时最近被使用的排前面）
 @router.get("/tags")
 def get_hot_tags(limit: int = 30, db: Session = Depends(get_db)):
-    # 联表查询，统计每个标签下有多少张已通过(status='approved')的壁纸
+    # 联表查询，只统计 status='approved' 的壁纸；待审核的不计入
     query = (
-        db.query(Tag.id, Tag.name, func.count(Wallpaper.id).label("count"))
+        db.query(
+            Tag.id,
+            Tag.name,
+            func.count(Wallpaper.id).label("count"),
+            func.max(Wallpaper.create_time).label("latest_time"),
+        )
         .join(wallpaper_tags, Tag.id == wallpaper_tags.c.tag_id)
         .join(Wallpaper, Wallpaper.id == wallpaper_tags.c.wallpaper_id)
         .filter(Wallpaper.status == "approved")
         .group_by(Tag.id, Tag.name)
-        .order_by(func.count(Wallpaper.id).desc())
+        .order_by(
+            func.count(Wallpaper.id).desc(), func.max(Wallpaper.create_time).desc()
+        )
         .limit(limit)
     )
 
     results = query.all()
 
     # 格式化返回数据
-    tag_list = [{"id": row.id, "name": row.name, "count": row.count} for row in results]
+    tag_list = [
+        {"id": row.id, "name": row.name, "count": row.count} for row in results
+    ]
     return Response.success(data=tag_list)
 
 
