@@ -20,6 +20,29 @@ function cacheTtl(pathname) {
   return 0
 }
 
+// 前端会带 _t=时间戳 来绕开浏览器缓存，算缓存键时要把它去掉，
+// 这样所有人仍然共用同一份边缘缓存，不会因为参数不同各存一份。
+const CACHE_BUSTER_PARAMS = ['_t', '_']
+
+function cacheKey(url) {
+  const u = new URL(url.toString())
+  for (const name of CACHE_BUSTER_PARAMS) u.searchParams.delete(name)
+  return new Request(u.toString(), { method: 'GET' })
+}
+
+// 发给浏览器的头：一律禁止浏览器缓存。
+// 这个域被 Cloudflare 的 Browser Cache TTL 覆写成了 4 小时，
+// 结果首页列表和热门标签在浏览器里会卡住几个小时不更新。
+function toClientHeaders(src, cacheState) {
+  const headers = new Headers(src)
+  headers.delete('expires')
+  headers.delete('age')
+  headers.delete('last-modified')
+  headers.set('cache-control', 'no-store')
+  headers.set('x-ps-cache', cacheState)
+  return headers
+}
+
 const DROP_REQUEST_HEADERS = [
   'host',
   'accept-encoding',
@@ -74,7 +97,7 @@ export default {
       if (!ttl) return fetchUpstream(request, url, env)
 
       const cache = caches.default
-      const key = new Request(url.toString(), { method: 'GET' })
+      const key = cacheKey(url)
 
       const hit = await cache.match(key)
       if (hit) {
@@ -88,9 +111,10 @@ export default {
             )
           )
         }
-        const headers = new Headers(hit.headers)
-        headers.set('x-ps-cache', 'hit')
-        return new Response(hit.body, { status: hit.status, headers })
+        return new Response(hit.body, {
+          status: hit.status,
+          headers: toClientHeaders(hit.headers, 'hit'),
+        })
       }
 
       // 未命中：回源，顺手写缓存（不阻塞本次响应）
@@ -98,9 +122,10 @@ export default {
       if (fresh.status === 200) {
         ctx.waitUntil(putCache(cache, key, fresh, ttl))
       }
-      const headers = new Headers(fresh.headers)
-      headers.set('x-ps-cache', 'miss')
-      return new Response(fresh.body, { status: fresh.status, headers })
+      return new Response(fresh.body, {
+        status: fresh.status,
+        headers: toClientHeaders(fresh.headers, 'miss'),
+      })
     }
 
     // 2) 静态资源：命中就直接返回，缺失就如实 404（不能回退成 HTML）

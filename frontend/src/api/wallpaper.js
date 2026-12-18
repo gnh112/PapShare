@@ -1,8 +1,13 @@
 // src/api/wallpaper.js
 import request from './request'
 
+// 这个域被 Cloudflare 的 Browser Cache TTL 改写成 4 小时，
+// 列表类接口带上时间戳参数，避免浏览器拿旧 JSON；Worker 算缓存键时会把这个参数剔掉。
+const bust = (params) => ({ ...(params || {}), _t: Date.now() })
+
 /** 列表 params: { page, size, keyword, tags, sort } */
-export const getWallpapers = (params) => request.get('/wallpapers', { params })
+export const getWallpapers = (params) =>
+  request.get('/wallpapers', { params: bust(params) })
 
 /** 推荐壁纸 */
 //export const getRecommend = (params) => request.get('/wallpapers/recommend', { params })
@@ -37,7 +42,8 @@ export const deleteComment = (commentId) => request.delete(`/wallpapers/comments
 
 /** 标签 */
 // 获取热门标签
-export const getTags = (params) => request.get('/wallpapers/tags', { params })
+export const getTags = (params) =>
+  request.get('/wallpapers/tags', { params: bust(params) })
 
 // 获取当前用户上传的壁纸
 export const getMyWallpapers = (params) => request.get('/wallpapers/mine', { params })
@@ -64,4 +70,4 @@ export const togglePinComment = (wallpaperId, commentId) =>
 
 //获取主页
 export const getUserWallpapers = (userId, params) =>
-  request.get(`/wallpapers/user/${userId}`, { params })
+  request.get(`/wallpapers/user/${userId}`, { params: bust(params) })
