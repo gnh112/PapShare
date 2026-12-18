@@ -21,6 +21,7 @@ from app.schemas.wallpaper import CommentCreate, CommentResponse, WallpaperRespo
 from app.common.response import Response
 from app.common.exception import BusinessException
 from app.config import ALLOWED_EXTENSIONS, MAX_FILE_SIZE, UPLOAD_DIR
+from app.utils.image import make_thumbnail
 from app.models.wallpaper import Like, Favorite
 from sqlalchemy import func
 
@@ -267,11 +268,17 @@ def upload_wallpaper(
 
     url = f"/uploads/{disk_name}"
 
+    # 列表/卡片用缩略图，详情页和下载仍然用 url 原图
+    thumb_url = url
+    thumb_file = make_thumbnail(save_path)
+    if thumb_file:
+        thumb_url = f"/uploads/{thumb_file.name}"
+
     wp = Wallpaper(
         title=title,
         description=description,
         url=url,
-        thumb_url=url,
+        thumb_url=thumb_url,
         user_id=current_user.id,
         status="pending",
     )
@@ -289,7 +296,9 @@ def upload_wallpaper(
     db.commit()
     db.refresh(wp)
 
-    return Response.success(message="上传成功", data={"id": wp.id, "url": url})
+    return Response.success(
+        message="上传成功", data={"id": wp.id, "url": url, "thumb_url": thumb_url}
+    )
 
 
 # 1. 获取待审核的壁纸列表（只有管理员能看）
