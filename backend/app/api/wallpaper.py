@@ -71,7 +71,7 @@ def get_wallpapers(
 
         # 把作者信息带上
         wp_data["author"] = (
-            {"id": wp.author.id, "username": wp.author.username, "name": wp.author.name}
+            {"id": wp.author.id, "username": wp.author.username, "name": wp.author.name, "avatar": wp.author.avatar}
             if wp.author
             else None
         )
@@ -105,7 +105,7 @@ def get_my_wallpapers(
         wp_data = WallpaperResponse.model_validate(wp).model_dump()
         wp_data["tags"] = [t.name for t in wp.tags]
         wp_data["author"] = (
-            {"id": wp.author.id, "username": wp.author.username, "name": wp.author.name}
+            {"id": wp.author.id, "username": wp.author.username, "name": wp.author.name, "avatar": wp.author.avatar}
             if wp.author
             else None
         )
@@ -161,7 +161,7 @@ def get_my_favorites(
         wp_data = WallpaperResponse.model_validate(wp).model_dump()
         wp_data["tags"] = [t.name for t in wp.tags]
         wp_data["author"] = (
-            {"id": wp.author.id, "username": wp.author.username, "name": wp.author.name}
+            {"id": wp.author.id, "username": wp.author.username, "name": wp.author.name, "avatar": wp.author.avatar}
             if wp.author
             else None
         )
