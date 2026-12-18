@@ -14,6 +14,8 @@ export const getWallpaperDetail = (id) => request.get(`/wallpapers/${id}`)
 export const uploadWallpaper = (formData, onProgress) =>
   request.post('/wallpapers', formData, {
     headers: { 'Content-Type': 'multipart/form-data' },
+    // 上传走隧道回源，弱网下比普通接口慢很多，单独放宽超时
+    timeout: 180000,
     onUploadProgress: (e) => {
       if (onProgress && e.total) onProgress(Math.round((e.loaded / e.total) * 100))
     }

@@ -95,6 +95,7 @@ import { useRouter } from 'vue-router'
 import { ElMessage } from 'element-plus'
 import { UploadFilled } from '@element-plus/icons-vue'
 import { uploadWallpaper } from '@/api/wallpaper'
+import { compressImage, needsCompress } from '@/utils/image'
 
 const router = useRouter()
 const formRef = ref()
@@ -162,8 +163,15 @@ async function submit() {
     uploading.value = true
     progress.value = 0
     try {
+      let file = form.file
+      // 大图先压缩，避免弱网下超过 30 秒被前端判成超时
+      if (needsCompress(file)) {
+        ElMessage.info('图片较大，正在压缩后上传…')
+        file = await compressImage(file)
+      }
+
       const fd = new FormData()
-      fd.append('file', form.file)
+      fd.append('file', file)
       fd.append('title', form.title)
       fd.append('description', form.description || '')
       form.tags.forEach((t) => fd.append('tags', t))
