@@ -13,9 +13,6 @@ def get_user_info(user: User):
 
 
 def update_user_info(db: Session, user: User, data: UserUpdate):
-    user.name = data.name
-    user.email = data.email
-    user.avatar = data.avatar
     user_dict = data.model_dump(exclude_none=True)
     for field, value in user_dict.items():
         setattr(user, field, value)
