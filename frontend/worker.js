@@ -1,8 +1,12 @@
-// Cloudflare Worker：静态资源 + 反代隧道，并为公开只读接口加边缘缓存
+// Cloudflare Worker：静态资源 + 反代隧道 + 边缘缓存
 //
-// 为什么要缓存：/api/wallpapers 每次都要穿过隧道回源到杭州的 FastAPI，
-// 单次 1 秒左右。列表内容对所有人一样、且允许短暂过期，
-// 放到 Cloudflare 边缘缓存 45 秒，命中时几十毫秒返回，回源压力也小很多。
+// 缓存分层：
+// 1) 公开只读 API：/api/wallpapers 等每次都要穿过隧道回源到杭州的 FastAPI，
+//    单次 1 秒左右，放到 Cloudflare 边缘缓存几十秒，命中时几十毫秒返回。
+// 2) 上传图片：/uploads/ 文件名由时间戳 + UUID 生成，内容长期不变，
+//    按路径在边缘缓存一年，避免每次图片请求都穿隧道回源。
+// 3) Vite 哈希静态资源：/assets/* 浏览器长期缓存；index.html 每次校验；
+//    接口响应继续 no-store，避免列表、标签在浏览器里不更新。
 
 // 只缓存公开只读接口。带登录态、会写库的接口（详情页 + 浏览量、我的收藏、
 // 我的上传、审核等）一律不缓存，否则会出现「点赞数不更新」「看到别人的收藏」这类问题。
@@ -67,7 +71,7 @@ async function fetchUpstream(request, url, env) {
   const res = await fetch(target.toString(), init)
   const out = new Headers(res.headers)
   if (url.pathname.startsWith('/uploads/')) {
-    // 上传的文件长期不变，让边缘缓存一天
+    // 兜底响应头；正常 GET 请求由上方边缘缓存分支覆盖为一年 immutable
     out.set('cache-control', 'public, max-age=86400')
   }
   out.set('x-ps-proxy', 'worker')
@@ -87,11 +91,57 @@ async function putCache(cache, key, res, ttl) {
   )
 }
 
+// 上传文件的响应头：文件名不可变，浏览器与边缘都缓存一年
+function uploadHeaders(src, cacheState) {
+  const headers = new Headers(src)
+  headers.delete('set-cookie')
+  headers.set('cache-control', 'public, max-age=31536000, immutable')
+  headers.set('x-ps-cache', cacheState)
+  return headers
+}
+
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url)
 
-    // 1) 接口与上传的文件，转发到隧道后面的 FastAPI
+    // 1) 上传文件：按路径在 Cloudflare 边缘缓存一年，命中后不再穿隧道回源
+    if (url.pathname.startsWith('/uploads/') && request.method === 'GET') {
+      const cache = caches.default
+      const key = new Request(url.origin + url.pathname, { method: 'GET' })
+
+      const hit = await cache.match(key)
+      if (hit) {
+        return new Response(hit.body, {
+          status: hit.status,
+          headers: uploadHeaders(hit.headers, 'hit'),
+        })
+      }
+
+      const fresh = await fetchUpstream(request, url, env)
+      if (fresh.status === 200) {
+        const copy = fresh.clone()
+        ctx.waitUntil(
+          cache.put(
+            key,
+            new Response(copy.body, {
+              status: 200,
+              headers: uploadHeaders(copy.headers, 'store'),
+            })
+          )
+        )
+        return new Response(fresh.body, {
+          status: 200,
+          headers: uploadHeaders(fresh.headers, 'miss'),
+        })
+      }
+
+      const headers = new Headers(fresh.headers)
+      headers.set('cache-control', 'no-store')
+      headers.set('x-ps-cache', 'miss')
+      return new Response(fresh.body, { status: fresh.status, headers })
+    }
+
+    // 2) 接口与未命中缓存的请求，转发到隧道后面的 FastAPI
     if (url.pathname.startsWith('/api/') || url.pathname.startsWith('/uploads/')) {
       const ttl = request.method === 'GET' ? cacheTtl(url.pathname) : 0
       if (!ttl) return fetchUpstream(request, url, env)
@@ -128,14 +178,29 @@ export default {
       })
     }
 
-    // 2) 静态资源：命中就直接返回，缺失就如实 404（不能回退成 HTML）
+    // 3) 静态资源：命中就直接返回，缺失就如实 404（不能回退成 HTML）
     const res = await env.ASSETS.fetch(request)
-    if (res.status !== 404) return res
+    if (res.status !== 404) {
+      const headers = new Headers(res.headers)
+      if (url.pathname.startsWith('/assets/')) {
+        // Vite 构建产物带内容哈希，可长期缓存
+        headers.set('cache-control', 'public, max-age=31536000, immutable')
+      } else if (url.pathname === '/' || url.pathname.endsWith('.html')) {
+        // 入口 HTML 每次校验，保证发版后拿到新的资源文件
+        headers.set('cache-control', 'no-cache')
+      }
+      return new Response(res.body, { status: res.status, headers })
+    }
 
-    // 3) 只有页面导航才回退到 index.html，保证刷新 /search 这类子路由不出 404
+    // 4) 只有页面导航才回退到 index.html，保证刷新 /search 这类子路由不出 404
     const accept = request.headers.get('accept') || ''
     if (request.method === 'GET' && accept.includes('text/html')) {
-      return env.ASSETS.fetch(new Request(new URL('/', url).toString(), request))
+      const indexRes = await env.ASSETS.fetch(
+        new Request(new URL('/', url).toString(), request)
+      )
+      const headers = new Headers(indexRes.headers)
+      headers.set('cache-control', 'no-cache')
+      return new Response(indexRes.body, { status: indexRes.status, headers })
     }
     return res
   },
