@@ -220,4 +220,24 @@ onBeforeUnmount(() => {
   color: #a8abb2;
   margin-top: 4px;
 }
+@media (max-width: 768px) {
+  .upload-card :deep(.el-card__body) {
+    padding: 14px;
+  }
+  /* 窄屏下表单标签放到输入框上方，避免 90px 标签把内容压窄 */
+  .upload-card :deep(.el-form-item) {
+    display: block;
+  }
+  .upload-card :deep(.el-form-item__label) {
+    width: auto !important;
+    justify-content: flex-start;
+    margin-bottom: 6px;
+  }
+  .upload-card :deep(.el-form-item__content) {
+    margin-left: 0 !important;
+  }
+  .preview {
+    max-width: 100%;
+  }
+}
 </style>

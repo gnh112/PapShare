@@ -111,6 +111,7 @@ async function onSubmit() {
 }
 .auth-card {
   width: 420px;
+  max-width: calc(100vw - 32px);
   border-radius: 14px;
   padding: 10px 14px;
 }

@@ -119,4 +119,12 @@ onMounted(() => {
   color: #c0c4cc;
   font-size: 13px;
 }
+.header h2 {
+  margin: 0;
+}
+@media (max-width: 768px) {
+  .my-wallpapers {
+    padding: 0 0 24px;
+  }
+}
 </style>

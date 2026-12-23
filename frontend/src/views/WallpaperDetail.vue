@@ -4,7 +4,7 @@
     <template v-if="wallpaper">
       <el-row :gutter="30">
         <!-- 左侧大图 -->
-        <el-col :span="16">
+        <el-col :xs="24" :sm="24" :md="16">
           <div class="image-box">
             <el-image
               :src="wallpaper.url"
@@ -16,7 +16,7 @@
         </el-col>
 
         <!-- 右侧信息 -->
-        <el-col :span="8">
+        <el-col :xs="24" :sm="24" :md="8">
           <el-card shadow="never" class="info-card">
             <h2 class="title">{{ wallpaper.title }}</h2>
 
@@ -29,7 +29,9 @@
               <el-avatar :size="36" :src="wallpaper.author.avatar || defaultAvatar" />
               <div class="author-info">
                 <div class="name">{{ wallpaper.author.name || wallpaper.author.username }}</div>
-                <div class="time">{{ formatTime(wallpaper.create_time) }} 上传</div>
+                <div class="time" v-if="wallpaper.create_time">
+                  {{ formatTime(wallpaper.create_time) }} 上传
+                </div>
               </div>
             </div>
 
@@ -570,5 +572,56 @@ onMounted(() => {
 /* 名字悬停时加下划线 */
 .c-name.clickable:hover {
   text-decoration: underline;
+}
+
+/* 移动端：大图与信息卡上下堆叠 */
+@media (max-width: 768px) {
+  .detail-page {
+    padding: 0 0 24px;
+    min-height: auto;
+  }
+  /* 取消 30px 栅格槽的负外边距，避免窄屏出现横向滚动 */
+  .detail-page :deep(.el-row) {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+  .detail-page :deep(.el-col) {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+  .image-box {
+    min-height: 0;
+    padding: 8px;
+  }
+  .main-img {
+    max-height: 52vh;
+  }
+  .info-card {
+    margin-top: 16px;
+  }
+  .title {
+    font-size: 20px;
+    margin-bottom: 12px;
+  }
+  .stats-row {
+    margin-bottom: 16px;
+  }
+  .comment-section {
+    margin-top: 16px;
+    padding: 14px;
+  }
+  .comment-input {
+    margin-bottom: 20px;
+  }
+  .c-header {
+    flex-wrap: wrap;
+    gap: 6px 8px;
+  }
+  .comment-item {
+    padding: 12px 0;
+  }
+  .sub-replies {
+    padding: 8px 10px;
+  }
 }
 </style>

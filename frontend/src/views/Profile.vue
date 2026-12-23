@@ -1,9 +1,9 @@
 <!-- src/views/Profile.vue -->
 <template>
   <div class="profile-page">
-    <el-row :gutter="20">
+    <el-row :gutter="20" class="profile-row">
       <!-- 左侧：基本信息卡片 -->
-      <el-col :span="8">
+      <el-col :xs="24" :md="8">
         <el-card shadow="never" class="user-card">
           <div class="avatar-box">
             <el-avatar :size="100" :src="userStore.user?.avatar || defaultAvatar" />
@@ -19,7 +19,7 @@
       </el-col>
 
       <!-- 右侧：修改表单 -->
-      <el-col :span="16">
+      <el-col :xs="24" :md="16">
         <el-card shadow="never">
           <el-tabs v-model="activeTab">
             <!-- Tab 1: 修改资料 -->
@@ -218,6 +218,9 @@ async function changePassword() {
   margin: 0 auto;
   padding: 20px;
 }
+.profile-row {
+  row-gap: 16px;
+}
 .user-card {
   text-align: center;
   padding: 20px 0;
@@ -251,5 +254,13 @@ async function changePassword() {
   height: 60px;
   line-height: 60px;
   text-align: center;
+}
+@media (max-width: 768px) {
+  .profile-page {
+    padding: 0 0 24px;
+  }
+  .user-card {
+    padding: 12px 0;
+  }
 }
 </style>

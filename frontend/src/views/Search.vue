@@ -116,4 +116,16 @@ onMounted(() => {
   color: #c0c4cc;
   font-size: 13px;
 }
+@media (max-width: 768px) {
+  .search-page {
+    padding: 4px 0 24px;
+  }
+  .header {
+    font-size: 17px;
+    margin-bottom: 14px;
+  }
+  .load-more {
+    margin-top: 20px;
+  }
+}
 </style>

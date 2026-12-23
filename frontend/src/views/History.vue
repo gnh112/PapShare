@@ -177,4 +177,16 @@ onMounted(() => {
   display: flex;
   justify-content: center;
 }
+@media (max-width: 768px) {
+  .history-page {
+    padding: 0 0 24px;
+  }
+  .history-page :deep(.el-card__body) {
+    padding: 14px;
+  }
+  .header-row {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+}
 </style>

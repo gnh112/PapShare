@@ -1,15 +1,14 @@
 <!-- src/views/Home.vue -->
 <template>
   <div class="home">
-    <!-- 推荐位 -->
-    <section class="recommend">
+    <!-- 推荐位：没有推荐数据时不占位，避免首页首屏被空状态占掉半屏 -->
+    <section class="recommend" v-if="recLoading || recommendList.length">
       <div class="section-title">
         <span>为你推荐</span>
         <el-button text :icon="Refresh" @click="loadRecommend">换一批</el-button>
       </div>
 
       <el-skeleton v-if="recLoading" :rows="4" animated />
-      <el-empty v-else-if="!recommendList.length" description="暂无推荐" />
       <el-row v-else :gutter="16" class="card-grid">
         <el-col
           v-for="item in recommendList"
@@ -253,6 +252,12 @@ onMounted(() => {
 @media (max-width: 768px) {
   .sidebar {
     display: none;
+  }
+  .toolbar-right {
+    width: 100%;
+  }
+  .load-more {
+    margin-top: 20px;
   }
 }
 </style>

@@ -101,6 +101,7 @@ const onLogin = async () => {
 }
 .auth-card {
   width: 400px;
+  max-width: calc(100vw - 32px);
   border-radius: 14px;
   padding: 10px 14px;
 }

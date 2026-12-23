@@ -127,4 +127,21 @@ onMounted(() => {
   color: #c0c4cc;
   font-size: 13px;
 }
+@media (max-width: 768px) {
+  .author-page {
+    padding: 0 0 24px;
+  }
+  .author-header {
+    margin-bottom: 20px;
+  }
+  .author-info {
+    gap: 14px;
+  }
+  .info-text h2 {
+    font-size: 20px;
+  }
+  .works-section h3 {
+    font-size: 18px;
+  }
+}
 </style>

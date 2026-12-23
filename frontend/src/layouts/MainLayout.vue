@@ -4,7 +4,8 @@
     <header class="header">
       <div class="header-inner">
         <router-link to="/" class="logo">
-          <img src="@/assets/logo.ico" alt="壁纸站Logo" class="logo-img" /> 壁纸站
+          <img src="@/assets/logo.ico" alt="壁纸站Logo" class="logo-img" />
+          <span class="logo-text">壁纸站</span>
         </router-link>
 
         <el-menu
@@ -76,7 +77,7 @@
 </template>
 
 <script setup>
-import { computed, ref, onMounted } from 'vue'
+import { computed, ref, onMounted, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { ElMessageBox } from 'element-plus'
 import { Search, ArrowDown } from '@element-plus/icons-vue'
@@ -85,6 +86,14 @@ const route = useRoute()
 const router = useRouter()
 const userStore = useUserStore()
 const keyword = ref(route.query.keyword || '')
+
+// 从标签/作者页跳转到搜索页时，同步顶部搜索框里的关键词
+watch(
+  () => route.query.keyword,
+  (val) => {
+    keyword.value = val || ''
+  }
+)
 
 const activeMenu = computed(() => {
   if (route.path.startsWith('/search')) return '/search'
@@ -145,6 +154,8 @@ onMounted(async () => {
   gap: 20px;
 }
 .logo {
+  display: flex;
+  align-items: center;
   font-size: 18px;
   font-weight: 700;
   white-space: nowrap;
@@ -178,9 +189,53 @@ onMounted(async () => {
   white-space: nowrap;
 }
 .logo-img {
-  width: 32px; /* 👈 强制规定宽度，如果还大就改成 24px */
-  height: 32px; /* 👈 强制规定高度，通常和导航栏高度匹配 */
-  object-fit: contain; /* 👈 关键属性：让图片在这个宽高里等比缩放，绝不拉伸变形 */
-  margin-right: 2px; /* 图片和右侧文字的间距 */
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+  margin-right: 6px;
+}
+
+/* 移动端：收紧头部间距，隐藏搜索框与用户名，保留图标 + 导航 + 头像 */
+@media (max-width: 768px) {
+  .header-inner {
+    height: 54px;
+    padding: 0 12px;
+    gap: 8px;
+  }
+  .nav {
+    min-width: 0;
+    --el-menu-horizontal-height: 54px;
+  }
+  .nav :deep(.el-menu-item) {
+    padding: 0 8px;
+    font-size: 14px;
+  }
+  .search-box {
+    display: none;
+  }
+  .right {
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  .uname {
+    display: none;
+  }
+  .right :deep(.el-button) {
+    padding: 8px 12px;
+  }
+  .right :deep(.el-button + .el-button) {
+    margin-left: 0;
+  }
+  .logo-img {
+    width: 28px;
+    height: 28px;
+    margin-right: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .logo-text {
+    display: none;
+  }
 }
 </style>

@@ -122,4 +122,12 @@ onMounted(() => {
   color: #c0c4cc;
   font-size: 13px;
 }
+.header h2 {
+  margin: 0;
+}
+@media (max-width: 768px) {
+  .my-favorites {
+    padding: 0 0 24px;
+  }
+}
 </style>

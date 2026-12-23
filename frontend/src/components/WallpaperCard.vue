@@ -292,4 +292,10 @@ async function toggleFavorite() {
   align-items: center;
   gap: 3px;
 }
+/* 触屏设备没有 hover，点赞/收藏浮层常显，便于直接操作 */
+@media (hover: none) {
+  .actions {
+    opacity: 1;
+  }
+}
 </style>

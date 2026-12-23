@@ -40,22 +40,40 @@ img {
     display: flex;
     align-items: center;
     justify-content: space-between;
+    position: relative;
+    padding-left: 12px;
     font-size: 18px;
     font-weight: 600;
     margin: 0 0 16px;
 }
 
+/* 用绝对定位做左侧色条，避免 ::before 作为 flex 子项把标题挤到中间 */
 .section-title::before {
     content: '';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
     width: 4px;
     height: 18px;
     border-radius: 2px;
     background: var(--el-color-primary);
-    margin-right: 8px;
 }
 
 .flex-between {
     display: flex;
     align-items: center;
     justify-content: space-between;
+}
+
+/* 移动端：减小页面左右留白与标题字号 */
+@media (max-width: 768px) {
+    .page-container {
+        padding: 12px 12px 48px;
+    }
+
+    .section-title {
+        font-size: 16px;
+        margin-bottom: 12px;
+    }
 }
