@@ -20,6 +20,7 @@
           <el-menu-item index="/upload">上传</el-menu-item>
           <el-menu-item v-if="userStore.isAdmin" index="/admin/audit">审核</el-menu-item>
           <el-menu-item v-if="userStore.isAdmin" index="/admin/users">用户管理</el-menu-item>
+          <el-menu-item v-if="userStore.isAdmin" index="/admin/db">数据库</el-menu-item>
         </el-menu>
 
         <div class="search-box">
@@ -56,6 +57,9 @@
                   >
                   <el-dropdown-item v-if="userStore.isAdmin" command="adminUsers" divided
                     >用户管理</el-dropdown-item
+                  >
+                  <el-dropdown-item v-if="userStore.isAdmin" command="adminDb" divided
+                    >数据库管理</el-dropdown-item
                   >
                   <el-dropdown-item command="logout" divided>退出登录</el-dropdown-item>
                 </el-dropdown-menu>
@@ -98,6 +102,8 @@ watch(
 const activeMenu = computed(() => {
   if (route.path.startsWith('/search')) return '/search'
   if (route.path.startsWith('/upload')) return '/upload'
+  if (route.path.startsWith('/admin/db')) return '/admin/db'
+  if (route.path.startsWith('/admin/users')) return '/admin/users'
   if (route.path.startsWith('/admin')) return '/admin/audit'
   if (route.path === '/') return '/'
   return ''
@@ -120,7 +126,8 @@ async function onCommand(cmd) {
     favorites: '/my/favorites',
     history: '/my/history',
     admin: '/admin/audit',
-    adminUsers: '/admin/users'
+    adminUsers: '/admin/users',
+    adminDb: '/admin/db'
   }
   if (map[cmd]) router.push(map[cmd])
 }

@@ -50,6 +50,7 @@ import { ref, reactive } from 'vue'
 import { useRouter } from 'vue-router'
 import { ElMessage } from 'element-plus'
 import { useUserStore } from '@/stores/user'
+import { optionalEmailValidator, normalizeEmail } from '@/utils/validators'
 
 const router = useRouter()
 const userStore = useUserStore()
@@ -64,7 +65,7 @@ const rules = {
     { min: 6, max: 20, message: '长度 6-20 位', trigger: 'blur' }
   ],
   name: [{ required: true, message: '请输入昵称', trigger: 'blur' }],
-  email: [{ type: 'email', message: '邮箱格式不正确', trigger: 'blur' }],
+  email: [{ validator: optionalEmailValidator, trigger: 'blur' }],
   password: [
     { required: true, message: '请输入密码', trigger: 'blur' },
     { min: 6, message: '密码至少 6 位', trigger: 'blur' }
@@ -87,7 +88,7 @@ async function onSubmit() {
       await userStore.register({
         username: form.username,
         name: form.name,
-        email: form.email || undefined,
+        email: normalizeEmail(form.email) || undefined,
         password: form.password
       })
       ElMessage.success('注册成功')

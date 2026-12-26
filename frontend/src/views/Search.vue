@@ -42,7 +42,7 @@ const keyword = ref('')
 const list = ref([])
 const total = ref(0)
 const page = ref(1)
-const size = ref(24)
+const pageSize = ref(24)
 const loading = ref(false)
 
 // 监听路由参数变化（如果在搜索页再次搜索，页面不会刷新，只会变参数）
@@ -65,7 +65,7 @@ async function fetchList(reset = true) {
 
     const params = {
       page: page.value,
-      size: size.value,
+      page_size: pageSize.value,
       keyword: keyword.value || undefined // 没关键词就查全部
     }
 

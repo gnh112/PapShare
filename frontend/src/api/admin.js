@@ -1,7 +1,7 @@
 // src/api/admin.js
 import request from './request'
 
-/** 待审核 / 全部壁纸 params: { page, size, status } */
+/** 待审核 / 全部壁纸 params: { page, page_size, status } */
 export const getAdminWallpapers = (params) => {
   return request.get('/wallpapers/admin/pending', { params })
 }

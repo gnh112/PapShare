@@ -228,6 +228,19 @@
             </div>
           </div>
         </div>
+
+        <!-- 评论分页：加载更多顶级评论 -->
+        <div v-if="comments.length" class="comment-more">
+          <el-button
+            v-if="comments.length < commentTotal"
+            text
+            :loading="commentLoading"
+            @click="fetchComments(false)"
+          >
+            加载更多评论（{{ comments.length }} / {{ commentTotal }}）
+          </el-button>
+          <span v-else class="no-more-comments">— 没有更多评论了 —</span>
+        </div>
       </div>
     </template>
   </div>
@@ -314,17 +327,29 @@ async function download() {
 // --- ★ 评论与回复逻辑 ---
 const comments = ref([])
 const commentTotal = ref(0)
+const commentPage = ref(1)
+const COMMENT_PAGE_SIZE = 10
 const newComment = ref('')
 const submitting = ref(false)
 const commentLoading = ref(false)
 const replyTarget = ref(null) // 记录正在回复的对象
 
-async function fetchComments() {
+// reset=true 回到第一页并替换；false 加载下一页并追加
+async function fetchComments(reset = true) {
+  if (reset) {
+    commentPage.value = 1
+    comments.value = []
+  }
   commentLoading.value = true
   try {
-    const res = await getComments(route.params.id, { page: 1, size: 50 })
-    comments.value = res.items || []
+    const res = await getComments(route.params.id, {
+      page: commentPage.value,
+      page_size: COMMENT_PAGE_SIZE
+    })
+    const items = res.items || []
+    comments.value = reset ? items : [...comments.value, ...items]
     commentTotal.value = res.total || 0
+    commentPage.value += 1
   } finally {
     commentLoading.value = false
   }
@@ -357,7 +382,7 @@ async function submitComment() {
     ElMessage.success('发表成功')
     newComment.value = ''
     replyTarget.value = null
-    fetchComments()
+    fetchComments(true)
   } finally {
     submitting.value = false
   }
@@ -368,7 +393,7 @@ async function handlePin(comment) {
   try {
     await togglePinComment(route.params.id, comment.id)
     ElMessage.success(comment.is_pinned ? '已取消置顶' : '已置顶')
-    fetchComments() // 刷新列表，后端会按置顶和时间重新排序
+    fetchComments(true) // 刷新列表，后端会按置顶和时间重新排序
   } catch (e) {}
 }
 
@@ -385,7 +410,7 @@ async function handleDeleteComment(id) {
     await ElMessageBox.confirm('确定删除这条评论吗？', '提示', { type: 'warning' })
     await deleteComment(id)
     ElMessage.success('已删除')
-    fetchComments()
+    fetchComments(true)
   } catch (e) {
     if (e !== 'cancel') console.error(e)
   }
@@ -411,7 +436,7 @@ function goUserHome(user) {
 }
 onMounted(() => {
   fetchDetail()
-  fetchComments()
+  fetchComments(true)
 })
 </script>
 
@@ -623,5 +648,14 @@ onMounted(() => {
   .sub-replies {
     padding: 8px 10px;
   }
+}
+
+.comment-more {
+  text-align: center;
+  margin-top: 16px;
+}
+.no-more-comments {
+  color: #c0c4cc;
+  font-size: 13px;
 }
 </style>

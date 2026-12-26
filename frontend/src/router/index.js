@@ -1,5 +1,6 @@
 // src/router/index.js
 import { createRouter, createWebHistory } from 'vue-router'
+import { getToken, getUser, clearAuth, isTokenExpired } from '@/utils/auth'
 
 const routes = [
   {
@@ -12,6 +13,12 @@ const routes = [
     path: '/register',
     name: 'register',
     component: () => import('@/views/Register.vue'),
+    meta: { guest: true }
+  },
+  {
+    path: '/forgot-password',
+    name: 'forgotPassword',
+    component: () => import('@/views/ForgotPassword.vue'),
     meta: { guest: true }
   },
   {
@@ -68,6 +75,12 @@ const routes = [
         meta: { auth: true, admin: true } // ★ 只有管理员能进
       },
       {
+        path: 'admin/db',
+        name: 'adminDb',
+        component: () => import('@/views/admin/DatabaseAdmin.vue'),
+        meta: { auth: true, admin: true } // 管理员通用数据库管理
+      },
+      {
         path: 'author/:id',
         name: 'author',
         component: () => import('@/views/AuthorPage.vue')
@@ -84,8 +97,13 @@ const router = createRouter({
 })
 
 router.beforeEach((to) => {
-  const token = localStorage.getItem('token')
-  const user = JSON.parse(localStorage.getItem('user') || 'null')
+  let token = getToken()
+  // 本地预判令牌已过期：直接清理，避免进入页面后一批请求同时 401
+  if (token && isTokenExpired(token)) {
+    clearAuth()
+    token = ''
+  }
+  const user = getUser()
   const isAdmin = user?.role === 'admin' || user?.role === 'superadmin' || !!user?.is_admin
 
   if (to.meta.auth && !token) {

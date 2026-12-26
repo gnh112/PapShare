@@ -5,7 +5,7 @@
     <section class="recommend" v-if="recLoading || recommendList.length">
       <div class="section-title">
         <span>为你推荐</span>
-        <el-button text :icon="Refresh" @click="loadRecommend">换一批</el-button>
+        <el-button text :icon="Refresh" :loading="recLoading" @click="loadRecommend">换一批</el-button>
       </div>
 
       <el-skeleton v-if="recLoading" :rows="4" animated />
@@ -94,8 +94,7 @@
 import { ref, computed, onMounted } from 'vue'
 import { Refresh } from '@element-plus/icons-vue'
 import WallpaperCard from '@/components/WallpaperCard.vue'
-// ★ 1. 只保留 getWallpapers
-import { getWallpapers, getTags } from '@/api/wallpaper'
+import { getWallpapers, getTags, getRecommend } from '@/api/wallpaper'
 import { useRouter } from 'vue-router'
 const router = useRouter()
 const recommendList = ref([])
@@ -105,7 +104,7 @@ const hotTags = ref([])
 const list = ref([])
 const total = ref(0)
 const page = ref(1)
-const size = ref(24)
+const pageSize = ref(24)
 const sort = ref('latest')
 
 // 列表标题跟随当前排序
@@ -124,11 +123,21 @@ function tagName(t) {
   return typeof t === 'string' ? t : t.name
 }
 
-// ★ 2. 推荐接口（后端暂无，直接返回空）
+// 推荐：登录用户由后端按浏览/下载/点赞/收藏标签偏好个性化，访客走热门；
+// “换一批”时带上新的随机种子和当前屏 id（exclude），尽量避免连续重复
+const recSeed = ref(Date.now())
 async function loadRecommend() {
   recLoading.value = true
   try {
-    recommendList.value = []
+    const params = { limit: 12, seed: recSeed.value }
+    if (recommendList.value.length) {
+      params.exclude = recommendList.value.map((item) => item.id).join(',')
+    }
+    const data = await getRecommend(params)
+    recommendList.value = data.items || []
+    recSeed.value = Math.floor(Math.random() * 1_000_000_000)
+  } catch (e) {
+    // 请求拦截器已统一提示；失败时保留当前推荐，不清空成“暂无推荐”
   } finally {
     recLoading.value = false
   }
@@ -155,7 +164,7 @@ async function fetchList(reset = true) {
     }
     const data = await getWallpapers({
       page: page.value,
-      size: size.value,
+      page_size: pageSize.value,
       sort: sort.value
     })
     const items = data.items || []

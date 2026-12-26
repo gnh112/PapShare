@@ -46,7 +46,7 @@ const authorInfo = ref(null)
 const list = ref([])
 const total = ref(0)
 const page = ref(1)
-const size = ref(12)
+const pageSize = ref(12)
 const loading = ref(false)
 const defaultAvatar = 'https://cube.elemecdn.com/3/7c/3ea6beec64369c2642b92c6726f1epng.png'
 
@@ -60,7 +60,7 @@ async function fetchData(reset = true) {
 
     const data = await getUserWallpapers(route.params.id, {
       page: page.value,
-      size: size.value
+      page_size: pageSize.value
     })
 
     const items = data.items || []

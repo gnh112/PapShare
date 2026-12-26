@@ -98,6 +98,8 @@ import { ElMessage } from 'element-plus'
 import { Plus } from '@element-plus/icons-vue'
 import { useUserStore } from '@/stores/user'
 import { updateProfile, updatePassword } from '@/api/user'
+import { isValidEmail, normalizeEmail } from '@/utils/validators'
+import { getToken } from '@/utils/auth'
 
 const userStore = useUserStore()
 const activeTab = ref('profile')
@@ -107,7 +109,7 @@ const defaultAvatar = 'https://cube.elemecdn.com/3/7c/3ea6beec64369c2642b92c6726
 
 // 携带 token 上传头像
 const uploadHeaders = {
-  Authorization: `Bearer ${localStorage.getItem('token')}`
+  Authorization: `Bearer ${getToken()}`
 }
 
 // 表单数据
@@ -172,9 +174,14 @@ function handleAvatarSuccess(res) {
 // 保存资料
 async function saveProfile() {
   if (!profileForm.name) return ElMessage.warning('昵称不能为空')
+  const email = normalizeEmail(profileForm.email)
+  if (email && !isValidEmail(email)) {
+    return ElMessage.warning('邮箱格式不正确，请输入有效的邮箱地址')
+  }
+  profileForm.email = email
   saving.value = true
   try {
-    await updateProfile(profileForm)
+    await updateProfile({ ...profileForm, email })
     ElMessage.success('资料修改成功')
     // 刷新 store 里的用户信息
     await userStore.fetchMe()

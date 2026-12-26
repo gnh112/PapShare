@@ -73,7 +73,7 @@
       <div class="pager">
         <el-pagination
           v-model:current-page="page"
-          :page-size="size"
+          :page-size="pageSize"
           :total="total"
           layout="prev, pager, next"
           background
@@ -92,7 +92,7 @@ import { getAdminWallpapers, auditWallpaper } from '@/api/admin'
 const list = ref([])
 const total = ref(0)
 const page = ref(1)
-const size = ref(10)
+const pageSize = ref(10)
 const status = ref('pending')
 const loading = ref(false)
 
@@ -113,7 +113,7 @@ async function fetchList() {
   try {
     const data = await getAdminWallpapers({
       page: page.value,
-      size: size.value
+      page_size: pageSize.value
       // status: status.value
     })
     list.value = Array.isArray(data) ? data : data.items || []

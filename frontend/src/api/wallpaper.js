@@ -5,12 +5,13 @@ import request from './request'
 // 列表类接口带上时间戳参数，避免浏览器拿旧 JSON；Worker 算缓存键时会把这个参数剔掉。
 const bust = (params) => ({ ...(params || {}), _t: Date.now() })
 
-/** 列表 params: { page, size, keyword, tags, sort } */
+/** 列表 params: { page, page_size, keyword, tags, sort } */
 export const getWallpapers = (params) =>
   request.get('/wallpapers', { params: bust(params) })
 
-/** 推荐壁纸 */
-//export const getRecommend = (params) => request.get('/wallpapers/recommend', { params })
+/** 推荐壁纸：params { limit, seed, exclude(逗号分隔id) }；登录后自动个性化 */
+export const getRecommend = (params) =>
+  request.get('/wallpapers/recommend', { params: bust(params) })
 
 /** 详情（后端可在此记录浏览记录） */
 export const getWallpaperDetail = (id) => request.get(`/wallpapers/${id}`)

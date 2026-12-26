@@ -51,7 +51,7 @@ import { getMyFavorites, favoriteWallpaper } from '@/api/wallpaper'
 const list = ref([])
 const total = ref(0)
 const page = ref(1)
-const size = ref(12)
+const pageSize = ref(12)
 const loading = ref(false)
 
 async function fetchList(reset = true) {
@@ -63,7 +63,7 @@ async function fetchList(reset = true) {
     }
     const data = await getMyFavorites({
       page: page.value,
-      size: size.value
+      page_size: pageSize.value
     })
     const items = data.items || []
     list.value = reset ? items : [...list.value, ...items]
