@@ -4,3 +4,5 @@ __pycache__/
 .env
 
 .idea/
+# 运行期上传目录（用户上传的壁纸原图与缩略图，属数据不进版本库）
+backend/uploads/
