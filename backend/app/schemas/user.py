@@ -40,6 +40,20 @@ class PasswordUpdata(BaseModel):
     new_password: str
 
 
+class ForgotCodeRequest(BaseModel):
+    """发送密码找回验证码"""
+
+    email: str
+
+
+class ResetPasswordRequest(BaseModel):
+    """通过邮箱验证码重置密码"""
+
+    email: str
+    code: str
+    new_password: str
+
+
 class UserCreate(BaseModel):
     username: str
     password: str = "12345"

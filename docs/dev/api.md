@@ -46,8 +46,8 @@ Authorization: Bearer <token>
 
 项目内存在两种命名，请按接口区分：
 
-- 壁纸模块使用 `page`、`size`，响应 `data: {items: [...], total: 0}`
-- 用户记录/用户列表使用 `page`、`page_size`，历史记录响应 `data: {items: [...], total: 0}`；用户列表响应 `data: {list: [...], total: 0}`
+- 全项目分页参数统一为 `page`（页码，从 1 开始）、`page_size`（每页条数）
+- 壁纸列表/我的上传/收藏/审核/作者主页/评论，以及用户浏览下载历史均响应 `data: {items: [...], total: 0}`；用户列表响应 `data: {list: [...], total: 0}`
 
 ## 2. 接口总览
 
@@ -213,7 +213,7 @@ Authorization: Bearer <token>
 | 参数 | 位置 | 类型 | 默认 | 说明 |
 | --- | --- | --- | --- | --- |
 | page | query | int | 1 | 页码 |
-| size | query | int | 10 | 每页条数 |
+| page_size | query | int | 10 | 每页条数 |
 | keyword | query | string | 无 | 模糊匹配标题、描述、标签名、作者昵称、作者账号 |
 | sort | query | string | `latest` | `latest` 最新 / `likes` 点赞数倒序 / `favorites` 收藏数倒序；其他值按最新处理 |
 
@@ -232,11 +232,11 @@ Authorization: Bearer <token>
 
 #### GET /api/wallpapers/mine（登录）
 
-参数：`page=1`、`size=10`；返回当前用户上传的全部状态壁纸 `{"items": [...], "total": n}`（按创建时间倒序）。
+参数：`page=1`、`page_size=10`；返回当前用户上传的全部状态壁纸 `{"items": [...], "total": n}`（按创建时间倒序）。
 
 #### GET /api/wallpapers/favorites（登录）
 
-参数：`page=1`、`size=10`；返回当前用户收藏的壁纸 `{"items": [...], "total": n}`，每项 `favorited=true`（按壁纸创建时间倒序）。
+参数：`page=1`、`page_size=10`；返回当前用户收藏的壁纸 `{"items": [...], "total": n}`，每项 `favorited=true`（按壁纸创建时间倒序）。
 
 #### GET /api/wallpapers/tags（公开）
 
@@ -252,7 +252,7 @@ Authorization: Bearer <token>
 | --- | --- | --- | --- | --- |
 | user_id | path | int | - | 作者用户 ID |
 | page | query | int | 1 | 页码 |
-| size | query | int | 12 | 每页条数 |
+| page_size | query | int | 12 | 每页条数 |
 
 响应 `data`：`{"items": [WallpaperResponse, ...], "total": n}`，仅该用户 `approved` 壁纸，`author` 含 `id/username/name/avatar`。
 
@@ -286,7 +286,7 @@ Authorization: Bearer <token>
 | --- | --- | --- | --- | --- |
 | wallpaper_id | path | int | - | 壁纸 ID |
 | page | query | int | 1 | 页码 |
-| size | query | int | 20 | 每页条数 |
+| page_size | query | int | 20 | 每页条数 |
 
 响应 `data`：`{"items": [CommentResponse, ...], "total": n}`；仅顶级评论分页，按 `is_pinned` 倒序、`create_time` 倒序，每条评论的 `replies` 内含全部回复。
 
@@ -312,7 +312,7 @@ Authorization: Bearer <token>
 
 #### GET /api/wallpapers/admin/pending（管理员）
 
-参数：`page=1`、`size=10`；按创建时间升序返回待审核壁纸 `{"items": [...], "total": n}`。每项除 `WallpaperResponse` 字段外，额外包含 `author_name`（上传者昵称，缺失时为 `未知`）。
+参数：`page=1`、`page_size=10`；按创建时间升序返回待审核壁纸 `{"items": [...], "total": n}`。每项除 `WallpaperResponse` 字段外，额外包含 `author_name`（上传者昵称，缺失时为 `未知`）。
 
 #### PUT /api/wallpapers/admin/{wallpaper_id}/review（管理员）
 
@@ -360,7 +360,7 @@ curl http://127.0.0.1:8000/api/user/me \
   -H "Authorization: Bearer <token>"
 
 # 公开列表
-curl "http://127.0.0.1:8000/api/wallpapers?page=1&size=10&sort=likes&keyword=风景"
+curl "http://127.0.0.1:8000/api/wallpapers?page=1&page_size=10&sort=likes&keyword=风景"
 ```
 
 PowerShell 等价写法：

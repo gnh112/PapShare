@@ -16,7 +16,12 @@ from app.models.wallpaper import (
     wallpaper_tags,
 )
 from app.models.user import User
-from app.dependencies.auth import get_current_admin, get_current_user
+from app.dependencies.auth import (
+    get_current_admin,
+    get_current_user,
+    get_current_user_optional,
+)
+from app.service.recommend_service import recommend_wallpapers
 from app.schemas.wallpaper import CommentCreate, CommentResponse, WallpaperResponse
 from app.common.response import Response
 from app.common.exception import BusinessException
@@ -32,7 +37,7 @@ router = APIRouter(prefix="/wallpapers", tags=["壁纸模块"])
 @router.get("")
 def get_wallpapers(
     page: int = 1,
-    size: int = 10,
+    page_size: int = 10,
     keyword: str | None = None,
     sort: str = "latest",  # latest / hot / likes / favorites / downloads / views
     db: Session = Depends(get_db),
@@ -84,7 +89,7 @@ def get_wallpapers(
         query = query.order_by(Wallpaper.create_time.desc())
 
     total = query.count()
-    items = query.offset((page - 1) * size).limit(size).all()
+    items = query.offset((page - 1) * page_size).limit(page_size).all()
 
     # ★ 核心修改点 2：处理数据返回格式
     result = []
@@ -110,7 +115,7 @@ def get_wallpapers(
 @router.get("/mine")
 def get_my_wallpapers(
     page: int = 1,
-    size: int = 10,
+    page_size: int = 10,
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_user),  # 必须登录才能看
 ):
@@ -120,8 +125,8 @@ def get_my_wallpapers(
     # 按时间倒序，最新的在最前面
     items = (
         query.order_by(Wallpaper.create_time.desc())
-        .offset((page - 1) * size)
-        .limit(size)
+        .offset((page - 1) * page_size)
+        .limit(page_size)
         .all()
     )
 
@@ -160,7 +165,7 @@ def delete_my_wallpaper(
 @router.get("/favorites")
 def get_my_favorites(
     page: int = 1,
-    size: int = 10,
+    page_size: int = 10,
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_user),
 ):
@@ -176,8 +181,8 @@ def get_my_favorites(
     # 按照收藏时间或图片时间倒序，这里我们假设按壁纸创建时间倒序
     items = (
         query.order_by(Wallpaper.create_time.desc())
-        .offset((page - 1) * size)
-        .limit(size)
+        .offset((page - 1) * page_size)
+        .limit(page_size)
         .all()
     )
 
@@ -329,7 +334,7 @@ def upload_wallpaper(
 @router.get("/admin/pending")
 def get_pending_wallpapers(
     page: int = 1,
-    size: int = 10,
+    page_size: int = 10,
     db: Session = Depends(get_db),
     admin: User = Depends(get_current_admin),
 ):
@@ -337,8 +342,8 @@ def get_pending_wallpapers(
     total = query.count()
     items = (
         query.order_by(Wallpaper.create_time.asc())
-        .offset((page - 1) * size)
-        .limit(size)
+        .offset((page - 1) * page_size)
+        .limit(page_size)
         .all()
     )
 
@@ -380,7 +385,7 @@ def review_wallpaper(
 # 获取指定用户上传的壁纸列表
 @router.get("/user/{user_id}")
 def get_user_wallpapers(
-    user_id: int, page: int = 1, size: int = 12, db: Session = Depends(get_db)
+    user_id: int, page: int = 1, page_size: int = 12, db: Session = Depends(get_db)
 ):
     # 只查审核通过的，且属于该用户的
     query = db.query(Wallpaper).filter(
@@ -390,8 +395,8 @@ def get_user_wallpapers(
     total = query.count()
     items = (
         query.order_by(Wallpaper.create_time.desc())
-        .offset((page - 1) * size)
-        .limit(size)
+        .offset((page - 1) * page_size)
+        .limit(page_size)
         .all()
     )
 
@@ -442,6 +447,49 @@ def get_hot_tags(limit: int = 30, db: Session = Depends(get_db)):
         {"id": row.id, "name": row.name, "count": row.count} for row in results
     ]
     return Response.success(data=tag_list)
+
+
+# 获取首页推荐壁纸（访客可访问；登录后按行为标签个性化）
+@router.get("/recommend")
+def get_recommend_wallpapers(
+    limit: int = 12,
+    seed: int | None = None,
+    exclude: str | None = None,  # 逗号分隔的、当前屏已展示的壁纸 id
+    db: Session = Depends(get_db),
+    current_user: User | None = Depends(get_current_user_optional),
+):
+    exclude_ids: list[int] = []
+    if exclude:
+        for part in str(exclude).split(","):
+            part = part.strip()
+            if part.isdigit():
+                exclude_ids.append(int(part))
+
+    items = recommend_wallpapers(
+        db,
+        user=current_user,
+        limit=limit,
+        seed=seed,
+        exclude_ids=exclude_ids,
+    )
+
+    result = []
+    for wp in items:
+        wp_data = WallpaperResponse.model_validate(wp).model_dump()
+        wp_data["tags"] = [t.name for t in wp.tags]
+        wp_data["author"] = (
+            {
+                "id": wp.author.id,
+                "username": wp.author.username,
+                "name": wp.author.name,
+                "avatar": wp.author.avatar,
+            }
+            if wp.author
+            else None
+        )
+        result.append(wp_data)
+
+    return Response.success(data={"items": result, "total": len(result)})
 
 
 # ==========================================
@@ -530,7 +578,7 @@ def download_wallpaper(
 # 1. 获取评论列表（只查顶级评论，子评论通过 replies 自动带出）
 @router.get("/{wallpaper_id}/comments")
 def get_comments(
-    wallpaper_id: int, page: int = 1, size: int = 20, db: Session = Depends(get_db)
+    wallpaper_id: int, page: int = 1, page_size: int = 20, db: Session = Depends(get_db)
 ):
     # 查顶级评论 (parent_id 为 null)
     query = db.query(Comment).filter(
@@ -541,8 +589,8 @@ def get_comments(
     # ★ 排序规则：先按置顶降序，再按时间倒序
     items = (
         query.order_by(Comment.is_pinned.desc(), Comment.create_time.desc())
-        .offset((page - 1) * size)
-        .limit(size)
+        .offset((page - 1) * page_size)
+        .limit(page_size)
         .all()
     )
 

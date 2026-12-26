@@ -6,6 +6,7 @@ from app.schemas.user import PasswordUpdata, UserResponse, UserUpdate
 from sqlalchemy.orm import Session
 
 from app.utils.password import hash_password, verify_password
+from app.utils.email import validate_email_format, ensure_email_available
 
 
 def get_user_info(user: User):
@@ -14,6 +15,11 @@ def get_user_info(user: User):
 
 def update_user_info(db: Session, user: User, data: UserUpdate):
     user_dict = data.model_dump(exclude_none=True)
+    if "email" in user_dict:
+        # 空串归一化为 None（解绑邮箱），填写时校验格式与唯一性（排除自己）
+        email = validate_email_format(user_dict["email"])
+        ensure_email_available(db, email, exclude_user_id=user.id)
+        user_dict["email"] = email
     for field, value in user_dict.items():
         setattr(user, field, value)
     db.commit()

@@ -31,11 +31,13 @@ class TestJWT:
 
     def test_tampered_token_raises(self):
         token = create_access_token(1)
-        # 篡改最后一段签名
+        # 篡改签名中段的一个字符（避开末尾 base64 填充位，保证签名必然变化）
         head, payload, sig = token.split(".")
-        fake = f"{head}.{payload}.{sig[:-2]}xx"
+        idx = len(sig) // 2
+        replacement = "A" if sig[idx] != "A" else "B"
+        tampered_sig = sig[:idx] + replacement + sig[idx + 1 :]
         with pytest.raises(jwt.InvalidSignatureError):
-            decode_access_token(fake)
+            decode_access_token(f"{head}.{payload}.{tampered_sig}")
 
     def test_wrong_secret_raises(self):
         token = jwt.encode(
